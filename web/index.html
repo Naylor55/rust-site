@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RustHub — Rust 一站式资源站</title>
+  <meta name="description" content="RustHub：聚合 Rust 语言的官方文档、学习资料、生态工具、新闻、博客与活动的一站式中文资源站。">
+  <!-- 运行时配置：构建后为 dist/config.js，可直接编辑，刷新即生效 -->
+  <script src="config.js"></script>
+  <script>
+    // 首帧渲染前应用主题，避免闪烁
+    try {
+      var t = localStorage.getItem("rusthub-theme");
+      if (t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
