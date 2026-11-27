@@ -2,7 +2,7 @@
 
 Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、生态工具、新闻、博客与线上线下活动。
 
-前后端分离：后端 Rust（axum）提供 JSON API 并托管前端静态产物，前端为 Svelte 5 单页应用。
+完全前后端分离：`server/` 为纯 API 服务（Rust + axum），不托管任何前端文件；`web/` 为独立构建的 Svelte 5 单页应用，可部署到任意静态托管，两者通过 HTTP + CORS 通信。
 
 ## 功能
 
@@ -19,6 +19,7 @@ Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、
 - [技术栈](#技术栈)
 - [目录结构](#目录结构)
 - [快速开始](#快速开始)
+- [配置](#配置)
 - [API](#api)
 - [前端路由](#前端路由)
 - [运行时配置](#运行时配置打包后可改)
@@ -50,8 +51,10 @@ rust-site/
 ├── README.md
 ├── server/                     # Rust 后端
 │   ├── Cargo.toml
+│   ├── config.toml             # 后端配置（host / port），可随部署修改
 │   └── src/
-│       ├── main.rs             # 启动入口、路由注册、CORS、静态文件托管
+│       ├── main.rs             # 启动入口、路由注册、CORS
+│       ├── config.rs           # 配置加载（文件 + 环境变量）
 │       ├── routes.rs           # API handler
 │       └── data.rs             # 演示数据（资源/新闻/博客/活动）
 └── web/                        # Svelte 前端
@@ -79,40 +82,19 @@ rust-site/
 - Rust 1.75+（`cargo`）
 - Node.js 18+（`npm`）
 
-### 一键启动（生产模式）
+### 本地启动（两个服务）
 
 ```bash
-# 1. 构建前端
-cd web
-npm install
-npm run build          # 产物输出到 web/dist
-
-# 2. 启动后端（会托管 web/dist）
-cd ../server
-cargo run              # http://localhost:3000
-```
-
-访问 <http://localhost:3000> 即可。
-
-指定端口：
-
-```bash
-# PowerShell
-$env:PORT=8080; cargo run
-
-# bash
-PORT=8080 cargo run
-```
-
-### 前端开发模式（热更新）
-
-```bash
-# 终端 1：启动后端
+# 终端 1：后端 API，监听 0.0.0.0:3000
 cd server && cargo run
 
-# 终端 2：启动 Vite，API 请求自动代理到 3000
-cd web && npm run dev    # http://localhost:5173
+# 终端 2：前端开发服务器，/api 自动代理到 3000
+cd web && npm install && npm run dev
 ```
+
+浏览器访问 <http://localhost:5173>。前端与后端各自独立运行，后端不提供任何页面。
+
+后端监听地址来自 [server/config.toml](server/config.toml)，详见[配置](#配置)。
 
 可用脚本：
 
@@ -128,6 +110,60 @@ cd web && npm run dev    # http://localhost:5173
 |---|---|
 | `cargo run` | 开发模式启动 |
 | `cargo build --release` | 生产构建（已配置 `strip = true`） |
+
+---
+
+## 配置
+
+后端配置在 [server/config.toml](server/config.toml)，**不需要重新编译**，改完重启进程即可。
+
+```toml
+# 监听地址：0.0.0.0 允许外部访问，127.0.0.1 仅本机
+host = "0.0.0.0"
+
+# 监听端口
+port = 3000
+```
+
+| 配置项 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `host` | string | `0.0.0.0` | 监听地址 |
+| `port` | number | `3000` | 监听端口 |
+
+### 查找顺序
+
+配置文件位置按以下顺序确定，命中即停：
+
+1. 命令行参数 `--config <路径>`
+2. 环境变量 `RUSTHUB_CONFIG=<路径>`
+3. **可执行文件所在目录**的 `config.toml`（部署场景）
+4. **当前工作目录**的 `config.toml`（`cargo run` 场景）
+5. 都没有 → 使用内置默认值，启动日志会提示
+
+### 优先级
+
+`HOST` / `PORT` 环境变量优先级最高，会覆盖文件里的值，便于容器或 PaaS 场景注入：
+
+```bash
+# PowerShell
+$env:PORT=8080; cargo run
+
+# bash
+PORT=8080 cargo run
+```
+
+### 行为约定
+
+- 字段可省略，缺省项自动取默认值
+- 配置文件**不存在**：用默认值继续运行
+- 配置文件**解析失败**：打印文件路径与错误位置后退出，不会静默回退
+
+启动时会打印配置来源与最终监听地址：
+
+```
+配置文件: config.toml
+RustHub API 已启动: http://0.0.0.0:3000
+```
 
 ---
 
@@ -172,7 +208,7 @@ cd web && npm run dev    # http://localhost:5173
 
 新闻、博客、活动三类数据均带 `source_url` 字段（原文地址），详情页底部提供「阅读原文 ↗」入口，在新标签页打开。
 
-未匹配的路径会回退到静态文件服务，因此前端路由与静态资源可共存于同一端口。
+服务为纯 API，未匹配的路径返回 `404`；前端页面由独立的静态托管提供，不经过后端。
 
 ---
 
@@ -243,31 +279,58 @@ dist/img/                       # 静态图片
 
 ## 部署
 
-### 方式一：单进程（推荐）
+前后端完全独立部署，互不依赖，可分别扩缩容。
 
-后端同时提供 API 与静态页面，无跨域、无额外配置：
+### 后端（API）
 
 ```bash
-cd web && npm run build
-cd ../server && cargo build --release
-./target/release/rusthub-server      # Windows: target\release\rusthub-server.exe
+cd server
+cargo build --release
 ```
 
-> 端口由 `PORT` 环境变量控制，默认 `3000`；监听地址为 `127.0.0.1`，需要外网访问时自行调整 `main.rs` 中的绑定地址。
->
-> 静态目录为 `server/../web/dist`，由 `CARGO_MANIFEST_DIR` 推导。**移动二进制时需保持 `web/dist` 的相对位置**，或自行调整 `main.rs` 中的路径。
+把 `target/release/rusthub-server`（Windows 为 `rusthub-server.exe`）与 `config.toml` 放到**同一目录**后启动：
 
-### 方式二：前后端分别部署
+```
+deploy/
+├── rusthub-server
+└── config.toml
+```
 
-1. 前端 `dist/` 放到任意静态托管（Nginx / OSS / CDN 均可，hash 路由无需 fallback 配置）
-2. 后端单独部署，监听公网端口
-3. 编辑前端 `dist/config.js`，把 `apiBase` 指向后端地址
+```bash
+./rusthub-server
+```
+
+程序优先读取自身所在目录的 `config.toml`，因此移动目录或改端口都不需要重新编译。也可以用 `--config /etc/rusthub.toml` 指定任意路径。
+
+交付物是单个二进制，不含任何前端资源。建议置于反向代理（Nginx / Caddy）之后，或用 systemd、容器托管。
+
+### 前端（静态站点）
+
+```bash
+cd web
+npm install
+npm run build      # 产物在 web/dist
+```
+
+把 `web/dist/` 整个目录上传到静态托管即可：Nginx、对象存储、CDN、Vercel、GitHub Pages 都行。hash 路由不需要服务端配置 history fallback。
+
+部署后编辑 `dist/config.js`，把接口地址指向后端：
 
 ```js
 window.__RUSTHUB_CONFIG__ = { apiBase: "https://api.your-domain.com" };
 ```
 
-后端已允许任意来源跨域，无需额外配置。
+### 两种拓扑
+
+| 拓扑 | `apiBase` | 说明 |
+|---|---|---|
+| 跨域直连 | `https://api.your-domain.com` | 前端与 API 不同域，靠后端 CORS 放行 |
+| 同域反代 | 留空 `""` | Nginx 把 `/api` 反代到后端，无跨域问题 |
+
+### 说明
+
+- 后端已允许任意来源跨域；如需收紧，把 `main.rs` 中的 `allow_origin(Any)` 换成域名白名单
+- 后端只提供 `/api/*`，访问根路径返回 `404`，属预期行为
 
 ---
 
