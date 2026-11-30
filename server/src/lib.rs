@@ -20,6 +20,8 @@ pub fn app() -> Router {
         .route("/api/blog/{id}", get(routes::blog_detail))
         .route("/api/events", get(routes::events_list))
         .route("/api/events/{id}", get(routes::events_detail))
+        .route("/api/history", get(routes::history_index))
+        .route("/api/history/{date}", get(routes::history_detail))
         .with_state(state)
         .layer(cors())
 }

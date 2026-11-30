@@ -19,6 +19,7 @@ Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、
 - [技术栈](#技术栈)
 - [目录结构](#目录结构)
 - [快速开始](#快速开始)
+- [线上地址](#线上地址)
 - [配置](#配置)
 - [API](#api)
 - [前端路由](#前端路由)
@@ -84,7 +85,7 @@ rust-site/
 
 ```bash
 # 终端 1：后端 API，监听 0.0.0.0:3000
-cd server && cargo run
+cd server && cargo run --bin rusthub-server
 
 # 终端 2：前端开发服务器，/api 自动代理到 3000
 cd web && npm install && npm run dev
@@ -106,8 +107,36 @@ cd web && npm install && npm run dev
 
 | 命令 | 说明 |
 |---|---|
-| `cargo run` | 开发模式启动 |
+| `cargo run --bin rusthub-server` | 开发模式启动（`default-run` 指向 Vercel 函数入口，本地服务需显式指定 bin） |
 | `cargo build --release` | 生产构建（已配置 `strip = true`） |
+
+---
+
+## 线上地址
+
+| 服务 | 地址 | 说明 |
+|---|---|---|
+| 前端站点 | <https://rusthub-web.vercel.app> | Vercel 静态托管，源码目录 `web/` |
+| 后端 API | <https://rusthub-api.vercel.app> | Vercel Functions，源码目录 `server/`，单函数 `api/index` |
+
+前端请求 `/api/*` 由 Vercel rewrite 同源转发到 API 项目，所以 `config.js` 的 `apiBase` 保持空值 `""`，无需跨域配置。
+
+接口自检（返回 JSON 且状态码 200 即正常）：
+
+```bash
+# 后端 API 直连
+curl -s https://rusthub-api.vercel.app/api/news?limit=1
+curl -s https://rusthub-api.vercel.app/api/resources
+curl -s https://rusthub-api.vercel.app/api/events
+
+# 经前端域名的同源转发
+curl -s https://rusthub-web.vercel.app/api/news?limit=1
+
+# 前端页面
+curl -I https://rusthub-web.vercel.app/
+```
+
+> `/api/news?limit=1` 正常返回形如 `{"items":[{"id":1,...}]}`；`/api/blog/1`、`/api/news/1` 返回单个对象；不存在的 id 返回 `404 {"error":"not found"}`。
 
 ---
 
@@ -178,6 +207,8 @@ RustHub API 已启动: http://0.0.0.0:3000
 | GET | `/api/blog/{id}` | 博客详情 |
 | GET | `/api/events` | 活动列表（支持 `?limit=N`） |
 | GET | `/api/events/{id}` | 活动详情 |
+| GET | `/api/history` | 历史快照日期索引（新→旧，含每日条数） |
+| GET | `/api/history/{date}` | 单日完整快照（date 形如 `2026-11-30`） |
 
 列表示例（`GET /api/news?limit=1`）：
 
@@ -279,27 +310,35 @@ dist/img/                       # 静态图片
 
 ### Vercel（推荐，无需服务器）
 
+一个仓库部署两个项目：API 项目和前端项目，**各自的 Root Directory 分别指向 `server/` 和 `web/`**。
+
 **第一步：部署 API**
 
 1. Vercel → New Project → 导入本仓库
-2. **Root Directory** 选 `server`
-3. Framework Preset 选 `Other`，其余保持默认
+2. 在导入页的 **Root Directory** 一栏填 `server`（点 Edit 后输入）
+3. **Framework Preset 选 `Other`**（关键，原因见下方“注意”）
 4. 部署完成后得到 `https://<API 项目>.vercel.app`
 
-`server/vercel.json` 已把 `/api/*` 全部转发给 `api/index.rs` 这一个函数：
+`server/vercel.json` 已把所有路径转发给 `api/index.rs` 这一个函数：
 
 ```json
 { "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }] }
 ```
 
+rewrite 会保留原始请求路径，axum 仍按 `/api/news` 这类路径正常路由。
+
+> **注意：为什么必须选 `Other`**
+> Vercel 的 Rust 框架预设只要看到仓库里有 `src/main.rs`，就会把项目锁定为 framework=`rust`，并把函数入口写死为 `src/main.rs`。本项目有两个 bin（常驻服务 `rusthub-server` 与 Vercel 函数 `api/index`），入口一旦被写死，部署出来的函数不是 serverless 入口，调用会挂起并最终报 `INTERNAL_FUNCTION_INVOCATION_FAILED`。所以 API 项目必须是 framework-less（`Other`）。
+> 如果面板里已被自动识别成 Rust：Settings → Build & Development Settings → Framework Preset 改成 `Other` → Save → Deployments 里 Redeploy 一次（改设置不会自动重建）。
+
 **第二步：部署前端**
 
 1. 再新建一个项目，同样导入本仓库
-2. **Root Directory** 选 `web`
+2. **Root Directory** 填 `web`
 3. Framework Preset 选 `Vite`，Build Command `npm run build`，Output Directory `dist`
-4. 加一条路由规则，把 `/api` 转发到上一步的 API 域名
+4. 路由规则把 `/api` 转发到 API 域名
 
-面板操作：项目 Settings → Routing Rules；或提交 `web/vercel.json`：
+面板操作：项目 Settings → Routing Rules；或提交 `web/vercel.json`（本仓库已包含）：
 
 ```json
 {
@@ -309,11 +348,21 @@ dist/img/                       # 静态图片
 }
 ```
 
-这样前端请求 `/api/news` 仍是同源，由 Vercel 在边缘转发到 API 项目，`dist/config.js` 的 `apiBase` 保持空值即可，也不需要跨域配置。
+这样前端请求 `/api/news` 仍是同源，由 Vercel 在边缘转发到 API 项目，`dist/config.js` 的 `apiBase` 保持空值即可。
 
-> 两条需要首次部署后人工确认（本地无法验证）：
-> 1. Vercel Rust Runtime 目前是公测；
-> 2. `api/index.rs` 依赖 rewrite 后仍保留原始路径来匹配 axum 路由，部署后请实际访问 `https://<API 项目>.vercel.app/api/news` 确认返回 JSON。
+**Root Directory 怎么改（已创建的项目）**
+
+1. 打开项目 → 顶部 **Settings** → 左侧 **General** → 找到 **Root Directory**
+2. 点 **Edit**，填 `server` 或 `web`，点 **Save**
+3. 回到 **Deployments**，对最新一次部署点 **Redeploy**（改设置本身不会触发构建，必须手动重新部署一次）
+
+Root Directory 决定“从这个仓库的哪个子目录开始构建”。两个项目都设置好之后，Git push 和每日采集提交才能触发正确的自动部署；不设置时 Vercel 会从仓库根目录构建，找不到 `vercel.json`，构建会失败或产出空站点。
+
+**部署后自检**
+
+见[线上地址](#线上地址)一节的 curl 命令；确认 `/api/news?limit=1` 返回 JSON、浏览器打开前端各页面能正常加载数据即部署成功。
+
+> 已知坑：在 Dashboard 重新 Import 同一仓库时，Vercel 会重新探测框架，又因 `src/main.rs` 存在而把 API 项目识别成 `rust`。此时重复上面的“Framework Preset 改 Other + Redeploy”即可，不需要改代码。
 
 ### 自有服务器
 
@@ -348,15 +397,22 @@ deploy/
 
 ## 数据更新
 
-数据存放在 `server/data/*.json`。GitHub Actions 每天 UTC 22:00（北京时间 06:00）自动采集并提交，提交后 Vercel 自动重新部署。
+数据存放在 `server/data/*.json`。GitHub Actions 每天 UTC 22:00（北京时间 06:00）自动采集并提交，提交后 Vercel 自动重新部署（前提：两个项目的 Root Directory 已按[部署](#部署)一节设置好）。
 
 | 文件 | 来源 | 是否自动覆盖 |
 |---|---|---|
 | `news.json` | Rust 官方博客、Inside Rust、This Week in Rust 的 RSS | 是 |
 | `blog.json` | CSDN 专栏 RSS | 是（失败时保留原数据） |
 | `trending.json` | GitHub Search API，stars > 200 的 Rust 仓库 | 是 |
+| `history.json` | 每日快照存档（新闻全量 + trending 全量） | 追加，永久保留 |
 | `resources.json` | 人工精选 | 否 |
 | `events.json` | 人工维护 | 否 |
+
+### 历史数据
+
+每次采集完成时，把当天完整快照写入 `history.json` 顶部（同日重跑覆盖当天条目，永不删除历史）。前端新闻页默认展示最新数据，通过页面顶部的日期选择器可查看任意历史快照；快照条目直接外链原文。
+
+体积参考：约 17 KB/天，永久保留意味着二进制每年增大约 6 MB；后期如需控制体积，可改为运行时加载或归档压缩。
 
 ### 手动触发
 

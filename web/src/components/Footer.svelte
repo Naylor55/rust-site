@@ -62,11 +62,8 @@
     <div
       class="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 pt-5 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"
     >
-      <span>© {year} RustHub · 社区演示站点，内容仅供学习交流</span>
-      <span>
-        后端 <code class="font-mono text-orange-600 dark:text-orange-400">axum</code> ·
-        前端 <code class="font-mono text-orange-600 dark:text-orange-400">Svelte + Tailwind</code>
-      </span>
+      <span>© {year} RustHub</span>
+      <span>Powered by TechnologyRamble</span>
     </div>
   </div>
 </footer>

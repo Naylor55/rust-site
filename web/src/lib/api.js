@@ -18,4 +18,6 @@ export const api = {
   blogById: (id) => get(`/api/blog/${id}`),
   events: (limit) => get("/api/events" + (limit ? `?limit=${limit}` : "")).then((d) => d.items),
   eventById: (id) => get(`/api/events/${id}`),
+  history: () => get("/api/history").then((d) => d.items),
+  historyByDate: (date) => get(`/api/history/${date}`),
 };

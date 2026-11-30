@@ -21,7 +21,7 @@ const CSDN_RSS: &str = "https://blog.csdn.net/naylor_5/rss/list";
 const GITHUB_SEARCH: &str =
     "https://api.github.com/search/repositories?q=language:rust+stars:%3E200&sort=stars&order=desc&per_page=12";
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 struct News {
     id: i32,
     date: String,
@@ -48,7 +48,7 @@ struct BlogPost {
     content: String,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 struct Resource {
     id: i32,
     name: String,
@@ -57,6 +57,19 @@ struct Resource {
     cat: String,
     tag: String,
     tag_color: String,
+}
+
+// 历史快照：每天一条，永久保留
+#[derive(Serialize, Deserialize)]
+struct HistoryDay {
+    date: String,
+    news: Vec<News>,
+    trending: Vec<Resource>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct History {
+    days: Vec<HistoryDay>,
 }
 
 #[derive(Deserialize)]
@@ -76,14 +89,49 @@ fn main() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data");
     fs::create_dir_all(&dir).expect("创建 data 目录失败");
 
-    collect_news(&dir);
+    let news = collect_news(&dir);
     collect_blog(&dir);
-    collect_trending(&dir);
+    let trending = collect_trending(&dir);
+    update_history(&dir, news, trending);
+}
+
+// ---------- 历史：追加当天完整快照 ----------
+
+fn update_history(dir: &PathBuf, news: Option<Vec<News>>, trending: Option<Vec<Resource>>) {
+    // 两个来源都失败时跳过，避免写入空快照
+    if news.is_none() && trending.is_none() {
+        eprintln!("新闻与热门均未采集到，跳过历史快照");
+        return;
+    }
+
+    let today = Utc::now().format("%Y-%m-%d").to_string();
+    let path = dir.join("history.json");
+
+    // 读取已有历史；文件不存在或损坏时从空开始（日常文件仍保留当日数据）
+    let mut history: History = fs::read(&path)
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or(History { days: Vec::new() });
+
+    // 同一天重跑时覆盖当天条目，不产生重复日期
+    history.days.retain(|d| d.date != today);
+    history.days.insert(
+        0,
+        HistoryDay {
+            date: today.clone(),
+            news: news.unwrap_or_default(),
+            trending: trending.unwrap_or_default(),
+        },
+    );
+
+    let text = serde_json::to_string_pretty(&history).expect("序列化历史失败");
+    fs::write(&path, format!("{text}\n")).expect("写入 history.json 失败");
+    println!("更新 data/history.json（累计 {} 天）", history.days.len());
 }
 
 // ---------- 新闻：官方 RSS ----------
 
-fn collect_news(dir: &PathBuf) {
+fn collect_news(dir: &PathBuf) -> Option<Vec<News>> {
     let mut items: Vec<News> = Vec::new();
     for (url, cat, label) in NEWS_FEEDS {
         match fetch(url) {
@@ -91,10 +139,11 @@ fn collect_news(dir: &PathBuf) {
                 Ok(feed) => {
                     for entry in feed.entries.iter().take(10) {
                         let title = text_of(entry.title.as_ref());
+                        // TWiR 等源的 summary 是整期全文，截断防止快照膨胀
                         let summary = entry
                             .summary
                             .as_ref()
-                            .map(|s| strip_tags(&s.content))
+                            .map(|s| strip_tags(&s.content).chars().take(400).collect::<String>())
                             .unwrap_or_default();
                         let link = entry
                             .links
@@ -125,7 +174,7 @@ fn collect_news(dir: &PathBuf) {
 
     if items.is_empty() {
         eprintln!("新闻抓取为空，保留原有数据");
-        return;
+        return None;
     }
 
     items.sort_by(|a, b| b.date.cmp(&a.date));
@@ -134,6 +183,7 @@ fn collect_news(dir: &PathBuf) {
         item.id = i as i32 + 1;
     }
     write(dir, "news.json", &items);
+    Some(items)
 }
 
 // ---------- 博客：CSDN 专栏 RSS ----------
@@ -199,19 +249,19 @@ fn collect_blog(dir: &PathBuf) {
 
 // ---------- 资源：GitHub 热门 Rust 项目 ----------
 
-fn collect_trending(dir: &PathBuf) {
+fn collect_trending(dir: &PathBuf) -> Option<Vec<Resource>> {
     let bytes = match fetch(GITHUB_SEARCH) {
         Ok(b) => b,
         Err(e) => {
             eprintln!("拉取 GitHub 热门失败: {e}，保留原有数据");
-            return;
+            return None;
         }
     };
     let search: GhSearch = match serde_json::from_slice(&bytes) {
         Ok(s) => s,
         Err(e) => {
             eprintln!("解析 GitHub 响应失败: {e}，保留原有数据");
-            return;
+            return None;
         }
     };
 
@@ -234,9 +284,10 @@ fn collect_trending(dir: &PathBuf) {
 
     if items.is_empty() {
         eprintln!("GitHub 热门为空，保留原有数据");
-        return;
+        return None;
     }
     write(dir, "trending.json", &items);
+    Some(items)
 }
 
 // ---------- 工具 ----------

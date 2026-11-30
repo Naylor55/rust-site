@@ -7,7 +7,7 @@ use axum::{
 };
 use serde::Deserialize;
 
-use crate::data::{self, BlogPost, Event, News, Resource};
+use crate::data::{self, BlogPost, Event, HistoryDay, News, Resource};
 
 #[derive(Clone)]
 pub struct AppState {
@@ -15,6 +15,7 @@ pub struct AppState {
     pub blog: Vec<BlogPost>,
     pub events: Vec<Event>,
     pub resources: Vec<Resource>,
+    pub history: Vec<HistoryDay>,
 }
 
 impl AppState {
@@ -24,6 +25,7 @@ impl AppState {
             blog: data::blog(),
             events: data::events(),
             resources: data::resources(),
+            history: data::history(),
         }
     }
 }
@@ -107,6 +109,37 @@ pub async fn events_detail(
     st.events
         .iter()
         .find(|e| e.id == id)
+        .cloned()
+        .map(Json)
+        .ok_or(not_found())
+}
+
+// ---------- 历史 ----------
+
+/// 日期索引：`GET /api/history`
+pub async fn history_index(State(st): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    let days: Vec<serde_json::Value> = st
+        .history
+        .iter()
+        .map(|d| {
+            serde_json::json!({
+                "date": d.date,
+                "news_count": d.news.len(),
+                "trending_count": d.trending.len(),
+            })
+        })
+        .collect();
+    Json(serde_json::json!({ "items": days }))
+}
+
+/// 单日快照：`GET /api/history/{date}`，date 形如 2026-11-30
+pub async fn history_detail(
+    State(st): State<Arc<AppState>>,
+    Path(date): Path<String>,
+) -> Result<Json<HistoryDay>, ApiError> {
+    st.history
+        .iter()
+        .find(|d| d.date == date)
         .cloned()
         .map(Json)
         .ok_or(not_found())

@@ -2,6 +2,10 @@
 name = "rusthub-server"
 version = "0.1.0"
 edition = "2021"
+# 多 bin 项目：Vercel Rust 运行时按 default-run 选定要部署的函数入口，
+# 所以这里必须指向 api（api/index.rs）对应的 bin；
+# 本地起常驻服务用 cargo run --bin rusthub-server
+default-run = "api"
 
 [lib]
 name = "rusthub"

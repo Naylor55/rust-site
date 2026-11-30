@@ -1,0 +1,3 @@
+# 排除不上传的本地目录
+node_modules/
+dist/
