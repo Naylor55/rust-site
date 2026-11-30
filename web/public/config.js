@@ -4,6 +4,6 @@
 window.__RUSTHUB_CONFIG__ = {
   // 后端接口地址前缀
   // 留空 "" = 与前端同源（默认），请求形如 /api/news
-  // 前后端分离部署时填写后端地址，如 "https://api.example.com"
+  // 前后端分离部署时填写后端地址，如 "http://localhost:3000"
   apiBase: "",
 };
