@@ -26,7 +26,7 @@ Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、
 - [主题切换](#主题切换)
 - [响应式](#响应式)
 - [部署](#部署)
-- [数据来源](#数据来源)
+- [数据更新](#数据更新)
 - [常见问题](#常见问题)
 - [公众号](#公众号)
 
@@ -48,29 +48,27 @@ Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、
 
 ```
 rust-site/
+├── .github/workflows/collect.yml  # 每日数据采集任务
 ├── README.md
-├── server/                     # Rust 后端
-│   ├── Cargo.toml
-│   ├── config.toml             # 后端配置（host / port），可随部署修改
+├── server/                        # Rust 后端
+│   ├── Cargo.toml                 # lib + 三个 bin（服务 / 采集 / 函数）
+│   ├── config.toml                # 本地常驻服务的 host / port
+│   ├── vercel.json                # Vercel 函数路由 rewrite
+│   ├── api/index.rs               # Vercel Functions 入口
+│   ├── data/                      # 数据文件，采集任务每日更新
+│   │   ├── resources.json         # 人工精选资源（不自动覆盖）
+│   │   ├── trending.json          # GitHub 热门项目（自动生成）
+│   │   ├── news.json              # 新闻（自动生成）
+│   │   ├── blog.json              # 博客（自动生成）
+│   │   └── events.json            # 活动
 │   └── src/
-│       ├── main.rs             # 启动入口、路由注册、CORS
-│       ├── config.rs           # 配置加载（文件 + 环境变量）
-│       ├── routes.rs           # API handler
-│       └── data.rs             # 演示数据（资源/新闻/博客/活动）
-└── web/                        # Svelte 前端
-    ├── index.html              # SPA 宿主页（运行时配置引用、防主题闪烁脚本）
-    ├── vite.config.js          # 构建配置（API 开发代理）
-    ├── package.json
-    ├── public/                 # 原样拷贝到 dist，不参与打包
-    │   ├── config.js           # 运行时配置（接口地址）
-    │   └── img/                # 公众号二维码
-    └── src/
-        ├── main.js             # 应用挂载入口
-        ├── App.svelte          # 根组件 + 路由分发
-        ├── app.css             # Tailwind 入口、深色变体、Hero 网格
-        ├── components/         # Header / Footer / Icon / FilterBar / PageHero / Reveal / Content / Brand
-        ├── pages/              # 8 个页面组件
-        └── lib/                # api / config / router / theme / labels
+│       ├── lib.rs                 # 共享 axum 路由（两个入口复用）
+│       ├── main.rs                # 本地常驻入口
+│       ├── config.rs              # 配置加载（文件 + 环境变量）
+│       ├── routes.rs              # API handler
+│       ├── data.rs                # JSON 加载与数据结构
+│       └── bin/collect.rs         # 数据采集器
+└── web/                           # Svelte 前端
 ```
 
 ---
@@ -279,13 +277,50 @@ dist/img/                       # 静态图片
 
 ## 部署
 
-前后端完全独立部署，互不依赖，可分别扩缩容。
+### Vercel（推荐，无需服务器）
 
-### 后端（API）
+**第一步：部署 API**
+
+1. Vercel → New Project → 导入本仓库
+2. **Root Directory** 选 `server`
+3. Framework Preset 选 `Other`，其余保持默认
+4. 部署完成后得到 `https://<API 项目>.vercel.app`
+
+`server/vercel.json` 已把 `/api/*` 全部转发给 `api/index.rs` 这一个函数：
+
+```json
+{ "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }] }
+```
+
+**第二步：部署前端**
+
+1. 再新建一个项目，同样导入本仓库
+2. **Root Directory** 选 `web`
+3. Framework Preset 选 `Vite`，Build Command `npm run build`，Output Directory `dist`
+4. 加一条路由规则，把 `/api` 转发到上一步的 API 域名
+
+面板操作：项目 Settings → Routing Rules；或提交 `web/vercel.json`：
+
+```json
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://<API 项目>.vercel.app/api/:path*" }
+  ]
+}
+```
+
+这样前端请求 `/api/news` 仍是同源，由 Vercel 在边缘转发到 API 项目，`dist/config.js` 的 `apiBase` 保持空值即可，也不需要跨域配置。
+
+> 两条需要首次部署后人工确认（本地无法验证）：
+> 1. Vercel Rust Runtime 目前是公测；
+> 2. `api/index.rs` 依赖 rewrite 后仍保留原始路径来匹配 axum 路由，部署后请实际访问 `https://<API 项目>.vercel.app/api/news` 确认返回 JSON。
+
+### 自有服务器
+
+后端：
 
 ```bash
-cd server
-cargo build --release
+cd server && cargo build --release
 ```
 
 把 `target/release/rusthub-server`（Windows 为 `rusthub-server.exe`）与 `config.toml` 放到**同一目录**后启动：
@@ -300,47 +335,45 @@ deploy/
 ./rusthub-server
 ```
 
-程序优先读取自身所在目录的 `config.toml`，因此移动目录或改端口都不需要重新编译。也可以用 `--config /etc/rusthub.toml` 指定任意路径。
+程序优先读取自身所在目录的 `config.toml`，移动目录或改端口都不需要重新编译；也可以用 `--config /etc/rusthub.toml` 指定路径。
 
-交付物是单个二进制，不含任何前端资源。建议置于反向代理（Nginx / Caddy）之后，或用 systemd、容器托管。
-
-### 前端（静态站点）
-
-```bash
-cd web
-npm install
-npm run build      # 产物在 web/dist
-```
-
-把 `web/dist/` 整个目录上传到静态托管即可：Nginx、对象存储、CDN、Vercel、GitHub Pages 都行。hash 路由不需要服务端配置 history fallback。
-
-部署后编辑 `dist/config.js`，把接口地址指向后端：
-
-```js
-window.__RUSTHUB_CONFIG__ = { apiBase: "https://api.your-domain.com" };
-```
-
-### 两种拓扑
-
-| 拓扑 | `apiBase` | 说明 |
-|---|---|---|
-| 跨域直连 | `https://api.your-domain.com` | 前端与 API 不同域，靠后端 CORS 放行 |
-| 同域反代 | 留空 `""` | Nginx 把 `/api` 反代到后端，无跨域问题 |
+前端：`npm run build` 后把 `web/dist/` 上传到任意静态托管。若与 API 不同域，改 `dist/config.js` 的 `apiBase`，或让 Nginx 把 `/api` 反代到后端。
 
 ### 说明
 
-- 后端已允许任意来源跨域；如需收紧，把 `main.rs` 中的 `allow_origin(Any)` 换成域名白名单
+- 后端允许任意来源跨域；如需收紧，改 `lib.rs` 里的 `allow_origin(Any)`
 - 后端只提供 `/api/*`，访问根路径返回 `404`，属预期行为
 
 ---
 
-## 数据来源
+## 数据更新
 
-`server/src/data.rs` 中的资源、新闻、活动为**演示数据**；博客为 [CSDN 专栏《Rust》](https://blog.csdn.net/naylor_5/category_11705544.html) 的 24 篇真实文章标题与摘要，正文为导读，完整内容通过 `source_url` 跳转原文。
+数据存放在 `server/data/*.json`。GitHub Actions 每天 UTC 22:00（北京时间 06:00）自动采集并提交，提交后 Vercel 自动重新部署。
 
-接入真实数据时替换该模块即可，API 签名与前端无需改动。
+| 文件 | 来源 | 是否自动覆盖 |
+|---|---|---|
+| `news.json` | Rust 官方博客、Inside Rust、This Week in Rust 的 RSS | 是 |
+| `blog.json` | CSDN 专栏 RSS | 是（失败时保留原数据） |
+| `trending.json` | GitHub Search API，stars > 200 的 Rust 仓库 | 是 |
+| `resources.json` | 人工精选 | 否 |
+| `events.json` | 人工维护 | 否 |
 
-资源链接均指向真实站点。
+### 手动触发
+
+GitHub 仓库 → Actions → `collect-data` → Run workflow。
+
+本地执行：
+
+```bash
+cd server
+cargo run --bin collect
+```
+
+### 容错行为
+
+任一来源失败只打印日志并保留原有 JSON，不会清空数据。例如 CSDN 拒绝请求时，`blog.json` 会保持上一次成功采集的结果。
+
+> 注意：`server/data/trending.json` 为采集产物，首次提交前需要有该文件，否则编译期 `include_str!` 会失败。
 
 ---
 

@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "day": "12-05",
+    "year": "2026",
+    "date_full": "2026-12-05",
+    "title": "Rust 语言路线图月度线上讨论会",
+    "mode": "online",
+    "place": "线上",
+    "status": "open",
+    "summary": "与语言工作组一起回顾本月路线图进展，现场提问环节用英文交流。",
+    "source_url": "https://blog.rust-lang.org/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2026-12-05（周六）20:00 – 21:30（北京时间）<br>形式：90 分钟视频会议（报名后发放链接）<br>语言：英文</p>\n<h4>议程</h4>\n<p>① 路线图进展汇报（约 30 分钟）：本月各 working group 的里程碑与阻塞点。<br>② 现场提问（约 40 分钟）：围绕错误处理方向、async 生态与 unsafe 规则的进展提问。<br>③ 自由交流（约 20 分钟）。</p>\n<h4>报名</h4>\n<p>报名通道已开启，名额不限。会议录制将在社区渠道发布，无法到场的开发者可观看回放。</p>"
+  },
+  {
+    "id": 2,
+    "day": "12-18",
+    "year": "2026",
+    "date_full": "2026-12-18",
+    "title": "Async & Safe Rust 线上工作坊",
+    "mode": "online",
+    "place": "线上",
+    "status": "open",
+    "summary": "两小时动手工作坊：Send/Sync 边界、Future 组合与常见的 async 陷阱。",
+    "source_url": "https://tokio.rs/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2026-12-18（周五）20:00 – 22:00（北京时间）<br>形式：在线直播 + 浏览器 Playground 实时编码<br>前置要求：熟悉 async/await 基本语法</p>\n<h4>内容</h4>\n<p>① Send/Sync 边界分析：为什么你的 Future 不能跨线程？<br>② Future 组合：join / select / race 的正确姿势与性能差异。<br>③ 常见 async 陷阱：.await 之后的生命周期问题、阻塞调用误入 async 上下文、pin 的直觉建立。</p>\n<h4>报名</h4>\n<p>报名中，建议提前准备好 Rust Playground 环境。工作坊录屏与示例代码将在活动后公开。</p>"
+  },
+  {
+    "id": 3,
+    "day": "12-19",
+    "year": "2026",
+    "date_full": "2026-12-19",
+    "title": "北京 Rust Meetup #12",
+    "mode": "offline",
+    "place": "北京",
+    "status": "open",
+    "summary": "三个分享席位：Web 服务、CLI 工具与嵌入式实践，附自由交流环节。",
+    "source_url": "https://rustcc.cn/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2026-12-19（周六）19:00 – 21:00<br>地点：北京（详细地址报名后公布）</p>\n<h4>议程</h4>\n<p>① 用 axum 构建高并发 Web 服务的压测与调优（20 分钟 + 问答）<br>② Rust CLI 工具实战：从 clap 到交叉编译发布（20 分钟 + 问答）<br>③ 嵌入式入门：probe-rs 调试工作流（20 分钟 + 问答）</p>\n<h4>参与方式</h4>\n<p>现场交流环节不设门槛，欢迎新手参加。报名通道已开启，场地容量有限，报满即止。</p>"
+  },
+  {
+    "id": 4,
+    "day": "01-10",
+    "year": "2027",
+    "date_full": "2027-01-10",
+    "title": "上海 Rust 安全与系统编程分享会",
+    "mode": "offline",
+    "place": "上海",
+    "status": "tbd",
+    "summary": "围绕内存安全、unsafe 规范与 FFI 边界的技术分享，场地与讲者陆续公布。",
+    "source_url": "https://rustcc.cn/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2027-01-10（周六）<br>地点：上海（场地确认中）<br>状态：筹备中，讲者与场地信息陆续公布</p>\n<h4>预计议题</h4>\n<p>① 内存安全视角下的系统编程：Rust 在关键路径上的落地经验。<br>② unsafe 规范：如何给 unsafe 模块建立可审计的不变量文档。<br>③ FFI 边界设计：C/++ 与 Rust 混合项目的工程实践。</p>\n<p>关注本站活动日历，信息确认后第一时间更新报名通道。</p>"
+  },
+  {
+    "id": 5,
+    "day": "01-24",
+    "year": "2027",
+    "date_full": "2027-01-24",
+    "title": "Rust Foundation 年度社区日",
+    "mode": "online",
+    "place": "线上",
+    "status": "tbd",
+    "summary": "基金会年度社区活动：治理回顾、资助项目展示与跨社区圆桌。",
+    "source_url": "https://www.rustfoundation.org/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2027-01-24（周六）<br>形式：线上直播<br>状态：筹备中，具体议程待官方公布</p>\n<h4>预计内容</h4>\n<p>① 基金会年度治理与路线图回顾。<br>② 资助项目代表展示：工具链、安全与教育方向的进展。<br>③ 跨社区圆桌：国际社区与中文社区的协作机会。</p>\n<p>活动链接与议程确认后将更新到本页面，并同步推送。</p>"
+  },
+  {
+    "id": 6,
+    "day": "03",
+    "year": "2027",
+    "date_full": "2027-03",
+    "title": "Rust 中国 2027 年度大会",
+    "mode": "offline",
+    "place": "中国",
+    "status": "tbd",
+    "summary": "中文社区年度大会筹备中：主题演讲、分论坛与闪电演讲征集将陆续开启。",
+    "source_url": "https://rustcc.cn/",
+    "content": "<h4>基本信息</h4>\n<p>时间：2027 年 3 月（具体日期待官宣）<br>地点：中国（城市确认中）<br>状态：筹备启动</p>\n<h4>大会结构（规划中）</h4>\n<p>① 主题演讲：语言演进与生态趋势。<br>② 分论坛：Web 服务、系统编程、嵌入式、游戏与图形、教育。<br>③ 闪电演讲：5 分钟短分享，面向一线开发者。<br>④ 展区与自由交流。</p>\n<p>讲者征集（CFP）将于 2026 年底开启，关注本站活动日历获取最新进展。</p>"
+  }
+]

@@ -1,0 +1,245 @@
+[
+  {
+    "id": 1,
+    "name": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/",
+    "desc": "官方权威入门书，系统讲解所有权、借用与类型系统。",
+    "cat": "docs",
+    "tag": "入门",
+    "tag_color": "orange"
+  },
+  {
+    "id": 2,
+    "name": "Rust 官方文档",
+    "url": "https://doc.rust-lang.org/",
+    "desc": "语言参考与标准库文档，查问题的第一站。",
+    "cat": "docs",
+    "tag": "参考",
+    "tag_color": "orange"
+  },
+  {
+    "id": 3,
+    "name": "Rust by Example",
+    "url": "https://doc.rust-lang.org/rust-by-example/",
+    "desc": "以可运行实例逐章讲解语法，适合快速上手。",
+    "cat": "docs",
+    "tag": "入门",
+    "tag_color": "orange"
+  },
+  {
+    "id": 4,
+    "name": "The Rust Reference",
+    "url": "https://doc.rust-lang.org/reference/",
+    "desc": "语言参考手册，语法与语义的准确描述。",
+    "cat": "docs",
+    "tag": "参考",
+    "tag_color": "orange"
+  },
+  {
+    "id": 5,
+    "name": "docs.rs",
+    "url": "https://docs.rs",
+    "desc": "第三方 crate 文档门户，按名字查任意库的 API。",
+    "cat": "docs",
+    "tag": "API",
+    "tag_color": "blue"
+  },
+  {
+    "id": 6,
+    "name": "Rust Playground",
+    "url": "https://play.rust-lang.org",
+    "desc": "浏览器里运行与分享 Rust 代码，附二进制大小信息。",
+    "cat": "docs",
+    "tag": "在线",
+    "tag_color": "blue"
+  },
+  {
+    "id": 7,
+    "name": "crates.io",
+    "url": "https://crates.io",
+    "desc": "Rust 官方包注册表，数百万个 crate 的中心。",
+    "cat": "tools",
+    "tag": "包管理",
+    "tag_color": "green"
+  },
+  {
+    "id": 8,
+    "name": "Cargo",
+    "url": "https://doc.rust-lang.org/cargo/",
+    "desc": "构建工具与包管理器：依赖、测试、文档一站式。",
+    "cat": "tools",
+    "tag": "构建",
+    "tag_color": "green"
+  },
+  {
+    "id": 9,
+    "name": "rustup",
+    "url": "https://rustup.rs",
+    "desc": "工具链管理器：安装、切换 stable / beta / nightly。",
+    "cat": "tools",
+    "tag": "工具链",
+    "tag_color": "green"
+  },
+  {
+    "id": 10,
+    "name": "Clippy",
+    "url": "https://github.com/rust-lang/rust-clippy",
+    "desc": "静态检查集合，帮你提前写出更地道的 Rust。",
+    "cat": "tools",
+    "tag": "检查",
+    "tag_color": "green"
+  },
+  {
+    "id": 11,
+    "name": "rustfmt",
+    "url": "https://github.com/rust-lang/rustfmt",
+    "desc": "官方代码格式化工具，统一团队代码风格。",
+    "cat": "tools",
+    "tag": "格式化",
+    "tag_color": "green"
+  },
+  {
+    "id": 12,
+    "name": "lib.rs",
+    "url": "https://lib.rs",
+    "desc": "crates.io 社区站点，分类更细、检索体验更好。",
+    "cat": "tools",
+    "tag": "发现",
+    "tag_color": "blue"
+  },
+  {
+    "id": 13,
+    "name": "Rustlings",
+    "url": "https://rustlings.github.io/",
+    "desc": "60+ 小练习，改错即学习，最流行的动手练习集。",
+    "cat": "learn",
+    "tag": "练习",
+    "tag_color": "purple"
+  },
+  {
+    "id": 14,
+    "name": "Exercism Rust",
+    "url": "https://exercism.org/tracks/rust",
+    "desc": "免费练习 + 社区导师逐题点评，循序渐进。",
+    "cat": "learn",
+    "tag": "练习",
+    "tag_color": "purple"
+  },
+  {
+    "id": 15,
+    "name": "Rust Quiz",
+    "url": "https://rustquiz.github.io/",
+    "desc": "在线选择题，快速巩固所有权与生命周期概念。",
+    "cat": "learn",
+    "tag": "测验",
+    "tag_color": "purple"
+  },
+  {
+    "id": 16,
+    "name": "rust-lang.cn",
+    "url": "https://rust-lang.cn",
+    "desc": "Rust 官方文档中文站，社区维护的中文翻译。",
+    "cat": "learn",
+    "tag": "中文",
+    "tag_color": "purple"
+  },
+  {
+    "id": 17,
+    "name": "Rust 中文社区",
+    "url": "https://rustcc.cn",
+    "desc": "中文交流与资料聚合站，找中文学习材料的第一站。",
+    "cat": "learn",
+    "tag": "中文",
+    "tag_color": "purple"
+  },
+  {
+    "id": 18,
+    "name": "Tokio",
+    "url": "https://tokio.rs",
+    "desc": "Rust 生态事实标准的异步运行时，IO / 定时器 / 任务调度。",
+    "cat": "eco",
+    "tag": "异步",
+    "tag_color": "blue"
+  },
+  {
+    "id": 19,
+    "name": "Axum",
+    "url": "https://github.com/tokio-rs/axum",
+    "desc": "基于 Tower 的 Web 框架，与 Tokio 深度集成。",
+    "cat": "eco",
+    "tag": "Web",
+    "tag_color": "blue"
+  },
+  {
+    "id": 20,
+    "name": "Actix-Web",
+    "url": "https://actix.rs",
+    "desc": "高性能 Web 框架，基准测试常年领先。",
+    "cat": "eco",
+    "tag": "Web",
+    "tag_color": "blue"
+  },
+  {
+    "id": 21,
+    "name": "Serde",
+    "url": "https://serde.rs",
+    "desc": "序列化 / 反序列化神器，几乎所有生态的基石。",
+    "cat": "eco",
+    "tag": "基础库",
+    "tag_color": "blue"
+  },
+  {
+    "id": 22,
+    "name": "SQLx",
+    "url": "https://sqlx.rs",
+    "desc": "编译期检查 SQL 的异步数据库工具箱。",
+    "cat": "eco",
+    "tag": "数据库",
+    "tag_color": "blue"
+  },
+  {
+    "id": 23,
+    "name": "Bevy",
+    "url": "https://bevyengine.org",
+    "desc": "数据驱动的 ECS 游戏引擎，开发体验优先。",
+    "cat": "eco",
+    "tag": "游戏",
+    "tag_color": "purple"
+  },
+  {
+    "id": 24,
+    "name": "Rust 官方博客",
+    "url": "https://blog.rust-lang.org",
+    "desc": "版本发布、RFC 结果与项目公告的官方出口。",
+    "cat": "community",
+    "tag": "官方",
+    "tag_color": "orange"
+  },
+  {
+    "id": 25,
+    "name": "This Week in Rust",
+    "url": "https://this-week-in-rust.org",
+    "desc": "每周生态周报：新 crate、讨论热点与路线图进展。",
+    "cat": "community",
+    "tag": "周报",
+    "tag_color": "orange"
+  },
+  {
+    "id": 26,
+    "name": "Rust Foundation",
+    "url": "https://www.rustfoundation.org",
+    "desc": "Rust 基金会：治理、商标、开源资助与标准。",
+    "cat": "community",
+    "tag": "基金会",
+    "tag_color": "green"
+  },
+  {
+    "id": 27,
+    "name": "Rust 国际 Discord",
+    "url": "https://discord.gg/rust-lang",
+    "desc": "官方国际社区频道，实时提问与版本讨论。",
+    "cat": "community",
+    "tag": "即时",
+    "tag_color": "blue"
+  }
+]

@@ -17,13 +17,14 @@
     ["learn", "学习"],
     ["eco", "生态框架"],
     ["community", "社区"],
+    ["trending", "热门项目"],
   ];
 </script>
 
 <PageHero
   crumb="资源导航"
   title="资源导航"
-  desc="27 个经过筛选的 Rust 资源入口，覆盖官方文档、工具链、学习路线、生态框架与社区。"
+  desc="精选官方文档、工具链、学习资料、生态框架与社区入口，并每日同步 GitHub 热门 Rust 项目。"
 />
 
 <section class="px-4 pb-20 sm:px-6">
