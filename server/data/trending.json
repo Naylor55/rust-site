@@ -14,7 +14,7 @@
     "url": "https://github.com/farion1231/cc-switch",
     "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
     "cat": "trending",
-    "tag": "★ 159.2k",
+    "tag": "★ 159.3k",
     "tag_color": "purple"
   },
   {
@@ -23,7 +23,7 @@
     "url": "https://github.com/openai/codex",
     "desc": "Lightweight coding agent that runs in your terminal",
     "cat": "trending",
-    "tag": "★ 137.3k",
+    "tag": "★ 137.4k",
     "tag_color": "purple"
   },
   {
@@ -32,25 +32,25 @@
     "url": "https://github.com/rustdesk/rustdesk",
     "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "cat": "trending",
-    "tag": "★ 133.2k",
+    "tag": "★ 133.4k",
     "tag_color": "purple"
   },
   {
     "id": 5,
-    "name": "rust-lang/rust",
-    "url": "https://github.com/rust-lang/rust",
-    "desc": "Empowering everyone to build reliable and efficient software.",
-    "cat": "trending",
-    "tag": "★ 122.3k",
-    "tag_color": "purple"
-  },
-  {
-    "id": 6,
     "name": "pbakaus/impeccable",
     "url": "https://github.com/pbakaus/impeccable",
     "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "cat": "trending",
-    "tag": "★ 122.1k",
+    "tag": "★ 122.6k",
+    "tag_color": "purple"
+  },
+  {
+    "id": 6,
+    "name": "rust-lang/rust",
+    "url": "https://github.com/rust-lang/rust",
+    "desc": "Empowering everyone to build reliable and efficient software.",
+    "cat": "trending",
+    "tag": "★ 122.4k",
     "tag_color": "purple"
   },
   {
@@ -59,7 +59,7 @@
     "url": "https://github.com/tauri-apps/tauri",
     "desc": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
     "cat": "trending",
-    "tag": "★ 113.5k",
+    "tag": "★ 113.6k",
     "tag_color": "purple"
   },
   {
@@ -77,7 +77,7 @@
     "url": "https://github.com/ruvnet/RuView",
     "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
     "cat": "trending",
-    "tag": "★ 106.1k",
+    "tag": "★ 106.2k",
     "tag_color": "purple"
   },
   {
@@ -86,7 +86,7 @@
     "url": "https://github.com/oven-sh/bun",
     "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
     "cat": "trending",
-    "tag": "★ 97.2k",
+    "tag": "★ 97.3k",
     "tag_color": "purple"
   },
   {
