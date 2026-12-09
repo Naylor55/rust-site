@@ -1,6 +1,409 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "news": [
+        {
+          "id": 1,
+          "date": "2026-12-02",
+          "day": "12-02",
+          "year": "2026",
+          "cat": "eco",
+          "cat_label": "生态",
+          "title": "This Week in Rust 680",
+          "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
+          "source_url": "https://this-week-in-rust.org/blog/2026/12/02/this-week-in-rust-680/",
+          "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
+        },
+        {
+          "id": 2,
+          "date": "2026-11-27",
+          "day": "11-27",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing Rust 1.100.1",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 3,
+          "date": "2026-11-25",
+          "day": "11-25",
+          "year": "2026",
+          "cat": "eco",
+          "cat_label": "生态",
+          "title": "This Week in Rust 679",
+          "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
+          "source_url": "https://this-week-in-rust.org/blog/2026/11/25/this-week-in-rust-679/",
+          "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
+        },
+        {
+          "id": 4,
+          "date": "2026-11-23",
+          "day": "11-23",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Rust All Hands 2027",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/11/23/all-hands-2027/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 5,
+          "date": "2026-11-18",
+          "day": "11-18",
+          "year": "2026",
+          "cat": "eco",
+          "cat_label": "生态",
+          "title": "This Week in Rust 678",
+          "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
+          "source_url": "https://this-week-in-rust.org/blog/2026/11/18/this-week-in-rust-678/",
+          "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
+        },
+        {
+          "id": 6,
+          "date": "2026-11-16",
+          "day": "11-16",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Enabling the parallel frontend on nightly",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 7,
+          "date": "2026-11-12",
+          "day": "11-12",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing Rust 1.100.0",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 8,
+          "date": "2026-11-11",
+          "day": "11-11",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Google Summer of Code 2026 results",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 9,
+          "date": "2026-11-11",
+          "day": "11-11",
+          "year": "2026",
+          "cat": "eco",
+          "cat_label": "生态",
+          "title": "This Week in Rust 677",
+          "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
+          "source_url": "https://this-week-in-rust.org/blog/2026/11/11/this-week-in-rust-677/",
+          "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
+        },
+        {
+          "id": 10,
+          "date": "2026-11-03",
+          "day": "11-03",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing rustup 1.29.3",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/11/03/Rustup-1.29.3/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 11,
+          "date": "2026-11-02",
+          "day": "11-02",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Maintainer spotlight: Anthony Bolden (@Walnut356)",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/11/02/maintainer-spotlight-anthony-bolden-walnut356/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 12,
+          "date": "2026-10-27",
+          "day": "10-27",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Variadic Generics Micro Survey results",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/10/27/variadic-generics-micro-survey-results/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 13,
+          "date": "2026-10-26",
+          "day": "10-26",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "How to fund Rust contributors",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/10/26/how-to-fund-rust-contributors/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 14,
+          "date": "2026-10-20",
+          "day": "10-20",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing rustup 1.29.2",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/10/20/Rustup-1.29.2/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 15,
+          "date": "2026-10-20",
+          "day": "10-20",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Announcing the GPU notification group and Linker Working Area",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/10/20/gpu-target-notification-group/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 16,
+          "date": "2026-10-15",
+          "day": "10-15",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing Rust 1.99.1",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/10/15/Rust-1.99.1/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 17,
+          "date": "2026-10-13",
+          "day": "10-13",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "1.99.1 pre-release testing",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/10/13/1.99.1-prerelease/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 18,
+          "date": "2026-10-12",
+          "day": "10-12",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Infrastructure Team 2026 Q3 Recap and Q4 Plan",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/10/12/infrastructure-team-q3-recap-and-q4-plan/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 19,
+          "date": "2026-10-02",
+          "day": "10-02",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Demoting i686 Windows targets to std-only",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/10/02/demoting-i686-windows-targets-to-std-only/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 20,
+          "date": "2026-10-02",
+          "day": "10-02",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Generic Const Args and You",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/10/02/generic-const-args-and-you/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 21,
+          "date": "2026-10-01",
+          "day": "10-01",
+          "year": "2026",
+          "cat": "release",
+          "cat_label": "版本发布",
+          "title": "Announcing Rust 1.99.0",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 22,
+          "date": "2026-09-29",
+          "day": "09-29",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "1.99.0 pre-release testing",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/09/29/1.99.0-prerelease/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 23,
+          "date": "2026-09-28",
+          "day": "09-28",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Leadership Council update — September 2026",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/09/28/leadership-council-update/",
+          "content": "<p></p>"
+        },
+        {
+          "id": 24,
+          "date": "2026-09-21",
+          "day": "09-21",
+          "year": "2026",
+          "cat": "community",
+          "cat_label": "社区",
+          "title": "Maintainer spotlight: Alejandra González (@blyxyas)",
+          "summary": "",
+          "source_url": "https://blog.rust-lang.org/inside-rust/2026/09/21/maintainer-spotlight-alejandra-gonzalez-blyxyas/",
+          "content": "<p></p>"
+        }
+      ],
+      "trending": [
+        {
+          "id": 1,
+          "name": "ultraworkers/claw-code",
+          "url": "https://github.com/ultraworkers/claw-code",
+          "desc": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+          "cat": "trending",
+          "tag": "★ 194.6k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 2,
+          "name": "farion1231/cc-switch",
+          "url": "https://github.com/farion1231/cc-switch",
+          "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+          "cat": "trending",
+          "tag": "★ 160.0k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 3,
+          "name": "openai/codex",
+          "url": "https://github.com/openai/codex",
+          "desc": "Lightweight coding agent that runs in your terminal",
+          "cat": "trending",
+          "tag": "★ 137.7k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 4,
+          "name": "rustdesk/rustdesk",
+          "url": "https://github.com/rustdesk/rustdesk",
+          "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+          "cat": "trending",
+          "tag": "★ 134.2k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 5,
+          "name": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable",
+          "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+          "cat": "trending",
+          "tag": "★ 124.2k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 6,
+          "name": "rust-lang/rust",
+          "url": "https://github.com/rust-lang/rust",
+          "desc": "Empowering everyone to build reliable and efficient software.",
+          "cat": "trending",
+          "tag": "★ 122.6k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 7,
+          "name": "tauri-apps/tauri",
+          "url": "https://github.com/tauri-apps/tauri",
+          "desc": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
+          "cat": "trending",
+          "tag": "★ 113.7k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 8,
+          "name": "denoland/deno",
+          "url": "https://github.com/denoland/deno",
+          "desc": "A modern runtime for JavaScript and TypeScript.",
+          "cat": "trending",
+          "tag": "★ 109.2k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 9,
+          "name": "ruvnet/RuView",
+          "url": "https://github.com/ruvnet/RuView",
+          "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+          "cat": "trending",
+          "tag": "★ 106.6k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 10,
+          "name": "oven-sh/bun",
+          "url": "https://github.com/oven-sh/bun",
+          "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
+          "cat": "trending",
+          "tag": "★ 97.4k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 11,
+          "name": "zed-industries/zed",
+          "url": "https://github.com/zed-industries/zed",
+          "desc": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+          "cat": "trending",
+          "tag": "★ 96.6k",
+          "tag_color": "purple"
+        },
+        {
+          "id": 12,
+          "name": "astral-sh/uv",
+          "url": "https://github.com/astral-sh/uv",
+          "desc": "An extremely fast Python package and project manager, written in Rust.",
+          "cat": "trending",
+          "tag": "★ 93.2k",
+          "tag_color": "purple"
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "news": [
         {

@@ -14,7 +14,7 @@
     "url": "https://github.com/farion1231/cc-switch",
     "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
     "cat": "trending",
-    "tag": "★ 159.8k",
+    "tag": "★ 160.0k",
     "tag_color": "purple"
   },
   {
@@ -23,7 +23,7 @@
     "url": "https://github.com/openai/codex",
     "desc": "Lightweight coding agent that runs in your terminal",
     "cat": "trending",
-    "tag": "★ 137.6k",
+    "tag": "★ 137.7k",
     "tag_color": "purple"
   },
   {
@@ -32,7 +32,7 @@
     "url": "https://github.com/rustdesk/rustdesk",
     "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "cat": "trending",
-    "tag": "★ 133.9k",
+    "tag": "★ 134.2k",
     "tag_color": "purple"
   },
   {
@@ -41,7 +41,7 @@
     "url": "https://github.com/pbakaus/impeccable",
     "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "cat": "trending",
-    "tag": "★ 123.7k",
+    "tag": "★ 124.2k",
     "tag_color": "purple"
   },
   {
@@ -50,7 +50,7 @@
     "url": "https://github.com/rust-lang/rust",
     "desc": "Empowering everyone to build reliable and efficient software.",
     "cat": "trending",
-    "tag": "★ 122.5k",
+    "tag": "★ 122.6k",
     "tag_color": "purple"
   },
   {
@@ -59,7 +59,7 @@
     "url": "https://github.com/tauri-apps/tauri",
     "desc": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
     "cat": "trending",
-    "tag": "★ 113.6k",
+    "tag": "★ 113.7k",
     "tag_color": "purple"
   },
   {
@@ -77,7 +77,7 @@
     "url": "https://github.com/ruvnet/RuView",
     "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
     "cat": "trending",
-    "tag": "★ 106.5k",
+    "tag": "★ 106.6k",
     "tag_color": "purple"
   },
   {
@@ -95,7 +95,7 @@
     "url": "https://github.com/zed-industries/zed",
     "desc": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
     "cat": "trending",
-    "tag": "★ 96.5k",
+    "tag": "★ 96.6k",
     "tag_color": "purple"
   },
   {
@@ -104,7 +104,7 @@
     "url": "https://github.com/astral-sh/uv",
     "desc": "An extremely fast Python package and project manager, written in Rust.",
     "cat": "trending",
-    "tag": "★ 93.1k",
+    "tag": "★ 93.2k",
     "tag_color": "purple"
   }
 ]
