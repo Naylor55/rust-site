@@ -1,60 +1,69 @@
 [
   {
     "id": 1,
-    "name": "ultraworkers/claw-code",
-    "url": "https://github.com/ultraworkers/claw-code",
-    "desc": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+    "name": "anomalyco/opencode",
+    "url": "https://github.com/anomalyco/opencode",
+    "desc": "The open source coding agent.",
     "cat": "trending",
-    "tag": "★ 194.6k",
+    "tag": "★ 232.9k",
     "tag_color": "purple"
   },
   {
     "id": 2,
-    "name": "farion1231/cc-switch",
-    "url": "https://github.com/farion1231/cc-switch",
-    "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+    "name": "ultraworkers/claw-code",
+    "url": "https://github.com/ultraworkers/claw-code",
+    "desc": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
     "cat": "trending",
-    "tag": "★ 160.8k",
+    "tag": "★ 194.5k",
     "tag_color": "purple"
   },
   {
     "id": 3,
-    "name": "openai/codex",
-    "url": "https://github.com/openai/codex",
-    "desc": "Lightweight coding agent that runs in your terminal",
+    "name": "farion1231/cc-switch",
+    "url": "https://github.com/farion1231/cc-switch",
+    "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
     "cat": "trending",
-    "tag": "★ 138.2k",
+    "tag": "★ 161.1k",
     "tag_color": "purple"
   },
   {
     "id": 4,
-    "name": "rustdesk/rustdesk",
-    "url": "https://github.com/rustdesk/rustdesk",
-    "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+    "name": "openai/codex",
+    "url": "https://github.com/openai/codex",
+    "desc": "Lightweight coding agent that runs in your terminal",
     "cat": "trending",
-    "tag": "★ 135.0k",
+    "tag": "★ 138.4k",
     "tag_color": "purple"
   },
   {
     "id": 5,
-    "name": "pbakaus/impeccable",
-    "url": "https://github.com/pbakaus/impeccable",
-    "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "name": "rustdesk/rustdesk",
+    "url": "https://github.com/rustdesk/rustdesk",
+    "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "cat": "trending",
-    "tag": "★ 125.9k",
+    "tag": "★ 135.2k",
     "tag_color": "purple"
   },
   {
     "id": 6,
-    "name": "rust-lang/rust",
-    "url": "https://github.com/rust-lang/rust",
-    "desc": "Empowering everyone to build reliable and efficient software.",
+    "name": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "cat": "trending",
-    "tag": "★ 122.6k",
+    "tag": "★ 126.3k",
     "tag_color": "purple"
   },
   {
     "id": 7,
+    "name": "rust-lang/rust",
+    "url": "https://github.com/rust-lang/rust",
+    "desc": "Empowering everyone to build reliable and efficient software.",
+    "cat": "trending",
+    "tag": "★ 122.7k",
+    "tag_color": "purple"
+  },
+  {
+    "id": 8,
     "name": "tauri-apps/tauri",
     "url": "https://github.com/tauri-apps/tauri",
     "desc": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
@@ -63,7 +72,7 @@
     "tag_color": "purple"
   },
   {
-    "id": 8,
+    "id": 9,
     "name": "denoland/deno",
     "url": "https://github.com/denoland/deno",
     "desc": "A modern runtime for JavaScript and TypeScript.",
@@ -72,39 +81,30 @@
     "tag_color": "purple"
   },
   {
-    "id": 9,
+    "id": 10,
     "name": "ruvnet/RuView",
     "url": "https://github.com/ruvnet/RuView",
     "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
     "cat": "trending",
-    "tag": "★ 107.2k",
-    "tag_color": "purple"
-  },
-  {
-    "id": 10,
-    "name": "oven-sh/bun",
-    "url": "https://github.com/oven-sh/bun",
-    "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
-    "cat": "trending",
-    "tag": "★ 97.3k",
+    "tag": "★ 107.4k",
     "tag_color": "purple"
   },
   {
     "id": 11,
-    "name": "zed-industries/zed",
-    "url": "https://github.com/zed-industries/zed",
-    "desc": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+    "name": "oven-sh/bun",
+    "url": "https://github.com/oven-sh/bun",
+    "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
     "cat": "trending",
-    "tag": "★ 96.7k",
+    "tag": "★ 97.4k",
     "tag_color": "purple"
   },
   {
     "id": 12,
-    "name": "astral-sh/uv",
-    "url": "https://github.com/astral-sh/uv",
-    "desc": "An extremely fast Python package and project manager, written in Rust.",
+    "name": "zed-industries/zed",
+    "url": "https://github.com/zed-industries/zed",
+    "desc": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
     "cat": "trending",
-    "tag": "★ 93.2k",
+    "tag": "★ 96.8k",
     "tag_color": "purple"
   }
 ]
