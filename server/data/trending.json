@@ -5,7 +5,7 @@
     "url": "https://github.com/anomalyco/opencode",
     "desc": "The open source coding agent.",
     "cat": "trending",
-    "tag": "★ 232.9k",
+    "tag": "★ 233.3k",
     "tag_color": "purple"
   },
   {
@@ -23,16 +23,16 @@
     "url": "https://github.com/farion1231/cc-switch",
     "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
     "cat": "trending",
-    "tag": "★ 161.1k",
+    "tag": "★ 161.5k",
     "tag_color": "purple"
   },
   {
     "id": 4,
     "name": "openai/codex",
     "url": "https://github.com/openai/codex",
-    "desc": "Lightweight coding agent that runs in your terminal",
+    "desc": "Coding agent that runs in your terminal",
     "cat": "trending",
-    "tag": "★ 138.4k",
+    "tag": "★ 138.6k",
     "tag_color": "purple"
   },
   {
@@ -41,7 +41,7 @@
     "url": "https://github.com/rustdesk/rustdesk",
     "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "cat": "trending",
-    "tag": "★ 135.2k",
+    "tag": "★ 135.5k",
     "tag_color": "purple"
   },
   {
@@ -50,7 +50,7 @@
     "url": "https://github.com/pbakaus/impeccable",
     "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "cat": "trending",
-    "tag": "★ 126.3k",
+    "tag": "★ 126.8k",
     "tag_color": "purple"
   },
   {
@@ -59,7 +59,7 @@
     "url": "https://github.com/rust-lang/rust",
     "desc": "Empowering everyone to build reliable and efficient software.",
     "cat": "trending",
-    "tag": "★ 122.7k",
+    "tag": "★ 121.5k",
     "tag_color": "purple"
   },
   {
@@ -68,7 +68,7 @@
     "url": "https://github.com/tauri-apps/tauri",
     "desc": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
     "cat": "trending",
-    "tag": "★ 113.6k",
+    "tag": "★ 113.7k",
     "tag_color": "purple"
   },
   {
@@ -86,7 +86,7 @@
     "url": "https://github.com/ruvnet/RuView",
     "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
     "cat": "trending",
-    "tag": "★ 107.4k",
+    "tag": "★ 107.5k",
     "tag_color": "purple"
   },
   {
@@ -95,7 +95,7 @@
     "url": "https://github.com/oven-sh/bun",
     "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
     "cat": "trending",
-    "tag": "★ 97.4k",
+    "tag": "★ 97.3k",
     "tag_color": "purple"
   },
   {
@@ -104,7 +104,7 @@
     "url": "https://github.com/zed-industries/zed",
     "desc": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
     "cat": "trending",
-    "tag": "★ 96.8k",
+    "tag": "★ 96.9k",
     "tag_color": "purple"
   }
 ]
