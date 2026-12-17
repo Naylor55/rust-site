@@ -1,6 +1,18 @@
 [
   {
     "id": 1,
+    "date": "2026-12-16",
+    "day": "12-16",
+    "year": "2026",
+    "cat": "eco",
+    "cat_label": "生态",
+    "title": "This Week in Rust 682",
+    "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
+    "source_url": "https://this-week-in-rust.org/blog/2026/12/16/this-week-in-rust-682/",
+    "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
+  },
+  {
+    "id": 2,
     "date": "2026-12-10",
     "day": "12-10",
     "year": "2026",
@@ -12,7 +24,7 @@
     "content": "<p></p>"
   },
   {
-    "id": 2,
+    "id": 3,
     "date": "2026-12-09",
     "day": "12-09",
     "year": "2026",
@@ -24,7 +36,7 @@
     "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
   },
   {
-    "id": 3,
+    "id": 4,
     "date": "2026-12-02",
     "day": "12-02",
     "year": "2026",
@@ -36,7 +48,7 @@
     "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
   },
   {
-    "id": 4,
+    "id": 5,
     "date": "2026-11-27",
     "day": "11-27",
     "year": "2026",
@@ -48,7 +60,7 @@
     "content": "<p></p>"
   },
   {
-    "id": 5,
+    "id": 6,
     "date": "2026-11-25",
     "day": "11-25",
     "year": "2026",
@@ -60,7 +72,7 @@
     "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
   },
   {
-    "id": 6,
+    "id": 7,
     "date": "2026-11-23",
     "day": "11-23",
     "year": "2026",
@@ -70,18 +82,6 @@
     "summary": "",
     "source_url": "https://blog.rust-lang.org/inside-rust/2026/11/23/all-hands-2027/",
     "content": "<p></p>"
-  },
-  {
-    "id": 7,
-    "date": "2026-11-18",
-    "day": "11-18",
-    "year": "2026",
-    "cat": "eco",
-    "cat_label": "生态",
-    "title": "This Week in Rust 678",
-    "summary": "Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee",
-    "source_url": "https://this-week-in-rust.org/blog/2026/11/18/this-week-in-rust-678/",
-    "content": "<p>Hello and welcome to another issue of This Week in Rust! Rust is a programming language empowering everyone to build reliable and efficient software. This is a weekly summary of its progress and community. Want something mentioned? Tag us at @thisweekinrust.bsky.social on Bluesky or @ThisWeekinRust on mastodon.social, or send us a pull request. Want to get involved? We love contributions. This Wee</p>"
   },
   {
     "id": 8,
