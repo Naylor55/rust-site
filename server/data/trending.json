@@ -5,7 +5,7 @@
     "url": "https://github.com/anomalyco/opencode",
     "desc": "The open source coding agent.",
     "cat": "trending",
-    "tag": "★ 235.1k",
+    "tag": "★ 235.4k",
     "tag_color": "purple"
   },
   {
@@ -23,7 +23,7 @@
     "url": "https://github.com/clash-verge-rev/clash-verge-rev",
     "desc": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
     "cat": "trending",
-    "tag": "★ 166.5k",
+    "tag": "★ 166.8k",
     "tag_color": "purple"
   },
   {
@@ -32,7 +32,7 @@
     "url": "https://github.com/farion1231/cc-switch",
     "desc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
     "cat": "trending",
-    "tag": "★ 163.0k",
+    "tag": "★ 163.3k",
     "tag_color": "purple"
   },
   {
@@ -41,7 +41,7 @@
     "url": "https://github.com/openai/codex",
     "desc": "Coding agent that runs in your terminal",
     "cat": "trending",
-    "tag": "★ 139.5k",
+    "tag": "★ 139.7k",
     "tag_color": "purple"
   },
   {
@@ -50,7 +50,7 @@
     "url": "https://github.com/rustdesk/rustdesk",
     "desc": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "cat": "trending",
-    "tag": "★ 136.8k",
+    "tag": "★ 137.0k",
     "tag_color": "purple"
   },
   {
@@ -59,7 +59,7 @@
     "url": "https://github.com/pbakaus/impeccable",
     "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "cat": "trending",
-    "tag": "★ 129.3k",
+    "tag": "★ 129.8k",
     "tag_color": "purple"
   },
   {
@@ -68,7 +68,7 @@
     "url": "https://github.com/rust-lang/rust",
     "desc": "Empowering everyone to build reliable and efficient software.",
     "cat": "trending",
-    "tag": "★ 121.9k",
+    "tag": "★ 122.0k",
     "tag_color": "purple"
   },
   {
@@ -82,20 +82,20 @@
   },
   {
     "id": 10,
-    "name": "denoland/deno",
-    "url": "https://github.com/denoland/deno",
-    "desc": "A modern runtime for JavaScript and TypeScript.",
-    "cat": "trending",
-    "tag": "★ 109.1k",
-    "tag_color": "purple"
-  },
-  {
-    "id": 11,
     "name": "ruvnet/RuView",
     "url": "https://github.com/ruvnet/RuView",
     "desc": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
     "cat": "trending",
-    "tag": "★ 108.7k",
+    "tag": "★ 109.7k",
+    "tag_color": "purple"
+  },
+  {
+    "id": 11,
+    "name": "denoland/deno",
+    "url": "https://github.com/denoland/deno",
+    "desc": "A modern runtime for JavaScript and TypeScript.",
+    "cat": "trending",
+    "tag": "★ 109.2k",
     "tag_color": "purple"
   },
   {
@@ -104,7 +104,7 @@
     "url": "https://github.com/oven-sh/bun",
     "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one",
     "cat": "trending",
-    "tag": "★ 97.5k",
+    "tag": "★ 97.6k",
     "tag_color": "purple"
   }
 ]
