@@ -16,7 +16,7 @@
 
   const stats = [
     ["27", "精选资源"],
-    ["5", "大板块"],
+    ["6", "大板块"],
     ["每周", "持续更新"],
     ["100%", "社区驱动"],
   ];
@@ -25,8 +25,8 @@
     ["#/news", "news", "新闻速递", "版本发布、基金会动态、生态更新与安全公告，按分类快速浏览。"],
     ["#/blog", "pen", "博客精选", "CSDN 专栏《Rust》24 篇深度长文，从所有权到异步、并发与工程实践。"],
     ["#/events", "calendar", "活动日历", "RustConf、社区 Meetup、线上工作坊与分享会的最新日程。"],
+    ["#/recruitment", "briefcase", "招聘", "汇聚社区与企业的 Rust 岗位：远程、现场、混合皆可，按工作模式筛选与投递。"],
     ["https://doc.rust-lang.org/", "book", "官方入口", "直达 Rust 官方网站、文档、博客与 Playground，第一手信息。"],
-    ["https://www.reddit.com/r/rust/", "users", "社区生态", "Reddit、Discord、This Week in Rust——与全球 Rust 社区保持同步。"],
   ];
   const featured = [
     ["https://doc.rust-lang.org/book/", "book", "Rust 官方教程", "The Rust Book：最权威的官方入门书，系统讲解所有权与类型系统。"],

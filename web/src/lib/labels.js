@@ -18,6 +18,16 @@ export const modeBadge = (e) =>
     ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
     : "bg-orange-500/10 text-orange-600 dark:text-orange-400";
 
+export const jobModeLabel = (m) =>
+  m === "remote" ? "远程" : m === "hybrid" ? "混合办公" : "现场办公";
+
+export const jobModeBadge = (m) =>
+  m === "remote"
+    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+    : m === "hybrid"
+      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
+      : "bg-orange-500/10 text-orange-600 dark:text-orange-400";
+
 export const tagCls = {
   orange: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
   blue: "bg-blue-500/10 text-blue-600 dark:text-blue-400",

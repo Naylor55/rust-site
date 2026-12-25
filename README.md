@@ -10,6 +10,7 @@ Rust 主题的一站式资源站：聚合 Rust 的官方文档、学习资料、
 - **新闻速递** — 按版本发布 / 生态 / 安全 / 社区分类，支持查看详情正文
 - **博客精选** — 收录 CSDN 专栏《Rust》全部 24 篇长文，含导读与原文外链
 - **活动日历** — 线上 / 线下筛选，含议程与报名状态
+- **招聘** — 来自 RemoteOK 等公开职位板的真实 Rust 岗位，含职位详情与投递入口
 - **深浅主题** — 一键切换，`localStorage` 持久化，首帧无闪白
 - **响应式** — PC / 手机自适应
 - **运行时配置** — 打包后可直接修改后端接口地址，无需重新构建
@@ -61,7 +62,11 @@ rust-site/
 │   │   ├── trending.json          # GitHub 热门项目（自动生成）
 │   │   ├── news.json              # 新闻（自动生成）
 │   │   ├── blog.json              # 博客（自动生成）
-│   │   └── events.json            # 活动
+│   │   ├── events.json            # 活动
+│   │   ├── recruitment.json       # 招聘（人工补充，可选）
+│   │   ├── recruitment_rustcc.json # Rust 中文社区招聘（自动抓取）
+│   │   ├── recruitment_zhaopin.json # 智联招聘 Rust 岗位（自动抓取）
+│   │   └── history.json           # 每日快照存档
 │   └── src/
 │       ├── lib.rs                 # 共享 axum 路由（两个入口复用）
 │       ├── main.rs                # 本地常驻入口
@@ -124,16 +129,61 @@ cd web && npm install && npm run dev
 接口自检（返回 JSON 且状态码 200 即正常）：
 
 ```bash
-# 后端 API 直连
-curl -s https://rusthub-api.vercel.app/api/news?limit=1
-curl -s https://rusthub-api.vercel.app/api/resources
-curl -s https://rusthub-api.vercel.app/api/events
+# bash / Git Bash / macOS / Linux
+curl -s "https://rusthub-api.vercel.app/api/news?limit=1"
+curl -s "https://rusthub-api.vercel.app/api/resources"
+curl -s "https://rusthub-api.vercel.app/api/events"
 
 # 经前端域名的同源转发
-curl -s https://rusthub-web.vercel.app/api/news?limit=1
+curl -s "https://rusthub-web.vercel.app/api/news?limit=1"
 
 # 前端页面
-curl -I https://rusthub-web.vercel.app/
+curl -I "https://rusthub-web.vercel.app/"
+```
+
+Windows 写法：
+
+```cmd
+:: cmd.exe（Windows 10/11 自带 curl.exe；URL 必须加引号，否则 & 会被当成命令分隔符）
+curl -s "https://rusthub-api.vercel.app/api/news?limit=1"
+```
+
+```powershell
+# PowerShell 7+：curl 直接是 curl.exe，用法同上
+curl -s "https://rusthub-api.vercel.app/api/news?limit=1"
+
+# PowerShell 5.1（Windows 自带）：curl 是 Invoke-WebRequest 的别名，不认 -s，需显式 curl.exe
+curl.exe -s "https://rusthub-api.vercel.app/api/news?limit=1"
+# 或使用原生命令
+Invoke-RestMethod "https://rusthub-api.vercel.app/api/news?limit=1"
+```
+
+**需要走代理时（临时）**
+
+部分网络无法直连 Vercel。以下代理都只对当前终端窗口生效，关闭终端即失效；也可以直接用 curl 自带的 `-x` 参数，一次性生效、不设置任何环境变量：
+
+```bash
+# 任意 shell 一次性代理（推荐；PowerShell 5.1 请把 curl 换成 curl.exe）
+curl -x http://127.0.0.1:7890 -s "https://rusthub-api.vercel.app/api/news?limit=1"
+
+# bash / Git Bash：只对本次命令生效
+HTTPS_PROXY=http://127.0.0.1:7890 curl -s "https://rusthub-api.vercel.app/api/news?limit=1"
+# 或对当前 shell 生效
+export HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890
+```
+
+```cmd
+:: cmd.exe：只对当前窗口生效
+set "HTTPS_PROXY=http://127.0.0.1:7890"
+set "HTTP_PROXY=http://127.0.0.1:7890"
+curl -s "https://rusthub-api.vercel.app/api/news?limit=1"
+```
+
+```powershell
+# PowerShell：只对当前会话生效，关闭窗口即失效
+$env:HTTPS_PROXY = "http://127.0.0.1:7890"
+$env:HTTP_PROXY  = "http://127.0.0.1:7890"
+curl.exe -s "https://rusthub-api.vercel.app/api/news?limit=1"
 ```
 
 > `/api/news?limit=1` 正常返回形如 `{"items":[{"id":1,...}]}`；`/api/blog/1`、`/api/news/1` 返回单个对象；不存在的 id 返回 `404 {"error":"not found"}`。
@@ -207,6 +257,8 @@ RustHub API 已启动: http://0.0.0.0:3000
 | GET | `/api/blog/{id}` | 博客详情 |
 | GET | `/api/events` | 活动列表（支持 `?limit=N`） |
 | GET | `/api/events/{id}` | 活动详情 |
+| GET | `/api/recruitment` | 招聘列表（支持 `?limit=N`） |
+| GET | `/api/recruitment/{id}` | 招聘详情 |
 | GET | `/api/history` | 历史快照日期索引（新→旧，含每日条数） |
 | GET | `/api/history/{date}` | 单日完整快照（date 形如 `2026-11-30`） |
 
@@ -250,6 +302,7 @@ RustHub API 已启动: http://0.0.0.0:3000
 | 新闻列表 / 详情 | `#/news` / `#/news/{id}` |
 | 博客列表 / 详情 | `#/blog` / `#/blog/{id}` |
 | 活动列表 / 详情 | `#/events` / `#/events/{id}` |
+| 招聘列表 / 详情 | `#/recruitment` / `#/recruitment/{id}` |
 
 使用 hash 路由的原因：部署时不需要服务端配置 history fallback，任意静态托管都能直接跑。
 
@@ -407,6 +460,9 @@ deploy/
 | `history.json` | 每日快照存档（新闻全量 + trending 全量） | 追加，永久保留 |
 | `resources.json` | 人工精选 | 否 |
 | `events.json` | 人工维护 | 否 |
+| `recruitment.json` | 人工补充（可选） | 否 |
+| `recruitment_rustcc.json` | Rust 语言中文社区招聘栏目（真实岗位） | 是 |
+| `recruitment_zhaopin.json` | 智联招聘 Rust 岗位（真实岗位） | 是 |
 
 ### 历史数据
 
@@ -461,3 +517,5 @@ cargo run --bin collect
 ## 说明
 
 本项目为社区演示站点，内容仅供学习交流。
+
+> AI生成

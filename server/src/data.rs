@@ -7,6 +7,9 @@ const TRENDING: &str = include_str!("../data/trending.json");
 const NEWS: &str = include_str!("../data/news.json");
 const BLOG: &str = include_str!("../data/blog.json");
 const EVENTS: &str = include_str!("../data/events.json");
+const RECRUITMENT: &str = include_str!("../data/recruitment.json");
+const RECRUITMENT_RUSTCC: &str = include_str!("../data/recruitment_rustcc.json");
+const RECRUITMENT_ZHAOPIN: &str = include_str!("../data/recruitment_zhaopin.json");
 const HISTORY: &str = include_str!("../data/history.json");
 
 fn parse<T: for<'de> Deserialize<'de>>(name: &str, raw: &str) -> Vec<T> {
@@ -99,6 +102,37 @@ pub fn events() -> Vec<Event> {
     parse("events.json", EVENTS)
 }
 
+// ================= 招聘 =================
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct Recruitment {
+    pub id: i32,
+    pub title: String,
+    pub company: String,
+    pub location: String,
+    pub mode: String,   // "remote" | "onsite" | "hybrid"
+    pub salary: String,
+    pub tags: Vec<String>,
+    pub summary: String,
+    pub source_url: String,
+    pub content: String,
+    pub posted: String,
+}
+
+pub fn recruitment() -> Vec<Recruitment> {
+    // 人工精选岗位 + Rust 中文社区招聘 + 智联招聘
+    // 各类数据 id 都从 1 开始，合并后需顺延重编号，否则前端 keyed each 会因重复 key 报错
+    let mut items: Vec<Recruitment> = parse("recruitment.json", RECRUITMENT);
+    let mut extra: Vec<Recruitment> = parse("recruitment_rustcc.json", RECRUITMENT_RUSTCC);
+    extra.extend(parse("recruitment_zhaopin.json", RECRUITMENT_ZHAOPIN));
+    let base = items.iter().map(|r| r.id).max().unwrap_or(0);
+    for (i, r) in extra.iter_mut().enumerate() {
+        r.id = base + 1 + i as i32;
+    }
+    items.extend(extra);
+    items
+}
+
 // ================= 历史 =================
 
 /// 单日历史快照：当天采集到的完整新闻与热门项目
@@ -130,6 +164,7 @@ mod tests {
         assert!(!news().is_empty(), "news.json 为空或解析失败");
         assert!(!blog().is_empty(), "blog.json 为空或解析失败");
         assert!(!events().is_empty(), "events.json 为空或解析失败");
+        // recruitment.json / recruitment_github.json 允许为空数组（真实岗位由采集器填充）
         assert!(!history().is_empty(), "history.json 为空或解析失败");
     }
 

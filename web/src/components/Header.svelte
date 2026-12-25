@@ -11,6 +11,7 @@
     ["news", "新闻"],
     ["blog", "博客"],
     ["events", "活动"],
+    ["recruitment", "招聘"],
   ];
   const active = $derived($route.parts[0] || "");
   function close() {

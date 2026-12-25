@@ -7,13 +7,14 @@ use axum::{
 };
 use serde::Deserialize;
 
-use crate::data::{self, BlogPost, Event, HistoryDay, News, Resource};
+use crate::data::{self, BlogPost, Event, HistoryDay, News, Recruitment, Resource};
 
 #[derive(Clone)]
 pub struct AppState {
     pub news: Vec<News>,
     pub blog: Vec<BlogPost>,
     pub events: Vec<Event>,
+    pub recruitment: Vec<Recruitment>,
     pub resources: Vec<Resource>,
     pub history: Vec<HistoryDay>,
 }
@@ -24,6 +25,7 @@ impl AppState {
             news: data::news(),
             blog: data::blog(),
             events: data::events(),
+            recruitment: data::recruitment(),
             resources: data::resources(),
             history: data::history(),
         }
@@ -109,6 +111,27 @@ pub async fn events_detail(
     st.events
         .iter()
         .find(|e| e.id == id)
+        .cloned()
+        .map(Json)
+        .ok_or(not_found())
+}
+
+// ---------- 招聘 ----------
+
+pub async fn recruitment_list(
+    State(st): State<Arc<AppState>>,
+    Query(q): Query<ListQuery>,
+) -> Json<serde_json::Value> {
+    Json(serde_json::json!({ "items": limited(&st.recruitment, &q) }))
+}
+
+pub async fn recruitment_detail(
+    State(st): State<Arc<AppState>>,
+    Path(id): Path<i32>,
+) -> Result<Json<Recruitment>, ApiError> {
+    st.recruitment
+        .iter()
+        .find(|r| r.id == id)
         .cloned()
         .map(Json)
         .ok_or(not_found())

@@ -9,6 +9,6 @@
       <span class="mx-1.5">/</span>{crumb}
     </p>
     <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-    <p class="mt-3 max-w-xl text-zinc-500 dark:text-zinc-400">{desc}</p>
+    <p class="mt-3 max-w-xl break-keep text-zinc-500 dark:text-zinc-400">{@html desc}</p>
   </div>
 </section>

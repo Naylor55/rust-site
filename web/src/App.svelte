@@ -10,6 +10,8 @@
   import BlogDetail from "./pages/BlogDetail.svelte";
   import Events from "./pages/Events.svelte";
   import EventsDetail from "./pages/EventsDetail.svelte";
+  import Recruitment from "./pages/Recruitment.svelte";
+  import RecruitmentDetail from "./pages/RecruitmentDetail.svelte";
 
   startRouter();
   const [head, id] = $derived($route.parts);
@@ -30,7 +32,11 @@
               ? id
                 ? EventsDetail
                 : Events
-              : Home
+              : head === "recruitment"
+                ? id
+                  ? RecruitmentDetail
+                  : Recruitment
+                : Home
   );
 </script>
 

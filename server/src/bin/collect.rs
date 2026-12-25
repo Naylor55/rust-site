@@ -59,6 +59,21 @@ struct Resource {
     tag_color: String,
 }
 
+#[derive(Serialize, Deserialize)]
+struct Recruitment {
+    id: i32,
+    title: String,
+    company: String,
+    location: String,
+    mode: String,
+    salary: String,
+    tags: Vec<String>,
+    summary: String,
+    source_url: String,
+    content: String,
+    posted: String,
+}
+
 // 历史快照：每天一条，永久保留
 #[derive(Serialize, Deserialize)]
 struct HistoryDay {
@@ -92,6 +107,8 @@ fn main() {
     let news = collect_news(&dir);
     collect_blog(&dir);
     let trending = collect_trending(&dir);
+    collect_rustcc(&dir);
+    collect_zhaopin(&dir);
     update_history(&dir, news, trending);
 }
 
@@ -290,7 +307,371 @@ fn collect_trending(dir: &PathBuf) -> Option<Vec<Resource>> {
     Some(items)
 }
 
+// ---------- 招聘：Rust语言中文社区招聘栏目 ----------
+
+const RUSTCC_URL: &str =
+    "https://rustcc.cn/section?id=fed6b7de-0a74-48eb-8988-1978858c9b35";
+
+const CITIES: &[&str] = &["北京", "上海", "深圳", "杭州", "广州", "成都", "南京", "武汉", "西安", "远程", "base"];
+
+fn extract_city(title: &str) -> (String, &'static str) {
+    // 返回 (城市显示名, mode)
+    for c in CITIES {
+        if title.contains(*c) {
+            let mode = if *c == "远程" { "remote" } else { "onsite" };
+            return (c.to_string(), mode);
+        }
+    }
+    ("未注明".to_string(), "onsite")
+}
+
+fn decode_entities(s: &str) -> String {
+    s.replace("&#x2F;", "/")
+        .replace("&#x27;", "'")
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&nbsp;", " ")
+}
+
+fn extract_company(title: &str) -> String {
+    let t = decode_entities(title);
+    // "XXX招聘" / "XXX 招 ..." 形式提取公司名
+    for pat in ["招聘", " 招 "] {
+        if let Some(idx) = t.find(pat) {
+            let prefix = &t[..idx];
+            // 取最后一个分隔词前的公司名片段
+            let name = prefix
+                .split(|c: char| c == '，' || c == ',' || c == '（' || c == '(')
+                .filter(|s| !s.is_empty() && s.len() > 1 && s.len() < 30)
+                .last()
+                .unwrap_or("");
+            let name = name.trim().trim_end_matches('（').trim();
+            if !name.is_empty() && !name.contains('】') {
+                return name.to_string();
+            }
+        }
+    }
+    "社区招聘".to_string()
+}
+
+fn clean_title(title: &str) -> String {
+    let t = decode_entities(title.trim());
+    // 去掉【xxx】前缀
+    if let Some(rest) = t.strip_prefix('【') {
+        if let Some(end) = rest.find('】') {
+            let bracket = '】'.len_utf8();
+            return rest[end + bracket..].trim().to_string();
+        }
+    }
+    t
+}
+
+struct RustccPost {
+    title: String,
+    company: String,
+    location: String,
+    mode: String,
+    tags: Vec<String>,
+    source_url: String,
+}
+
+// 从文章页提取 detail-body 正文 HTML（截断在 extlink-part 之前，排除 iframe 等嵌入）
+fn extract_article_body(html: &str) -> String {
+    let start_tag = "<div class=\"detail-body \"";
+    let Some(s) = html.find(start_tag) else {
+        return String::new();
+    };
+    let content_start = html[s..].find('>').map(|i| s + i + 1).unwrap_or(s);
+    // 在 comments 或 extlink-part（含 iframe 的投递链接区块）处截断，取较早者
+    let comments_end = html[content_start..]
+        .find("<div class=\"comments\"")
+        .map(|i| content_start + i);
+    let extlink_end = html[content_start..]
+        .find("<div class=\"extlink-part\"")
+        .map(|i| content_start + i);
+    let content_end = match (comments_end, extlink_end) {
+        (Some(a), Some(b)) => a.min(b),
+        (Some(a), None) => a,
+        (None, Some(b)) => b,
+        (None, None) => html.len(),
+    };
+    html[content_start..content_end].trim().to_string()
+}
+
+fn collect_rustcc(dir: &PathBuf) {
+    let bytes = match fetch(RUSTCC_URL) {
+        Ok(b) => b,
+        Err(e) => {
+            eprintln!("拉取 Rust 中文社区招聘失败: {e}，保留原有数据");
+            return;
+        }
+    };
+    let html = String::from_utf8_lossy(&bytes).to_string();
+
+    let mut posts: Vec<RustccPost> = Vec::new();
+    let mut pos = 0;
+    loop {
+        // 找下一个帖子标题链接
+        let Some(rel) = html[pos..].find("class=\"title left\"") else { break };
+        let abs = pos + rel;
+        // 回退定位 href="/article?id=..."
+        let href_rel = html[..abs].rfind("href=\"").unwrap_or(0);
+        let href_abs = href_rel + 6;
+        let quote_end = html[href_abs..].find('"').map(|i| href_abs + i).unwrap_or(html.len());
+        let article_path = &html[href_abs..quote_end];
+        // 标题文本
+        let title_start = html[abs..].find('>').map(|i| abs + i + 1).unwrap_or(abs);
+        let title_end = html[title_start..].find("</a>").map(|i| title_start + i).unwrap_or(html.len());
+        let title_raw = html[title_start..title_end].to_string();
+        // 作者/标签 right span
+        let right = match html[title_end..].find("class=\"right") {
+            Some(r_rel) => {
+                let r_abs = title_end + r_rel;
+                let r_start = html[r_abs..].find('>').map(|i| r_abs + i + 1).unwrap_or(r_abs);
+                let r_end = html[r_start..].find("</span>").map(|i| r_start + i).unwrap_or(html.len());
+                html[r_start..r_end].to_string()
+            }
+            None => String::new(),
+        };
+
+        pos = title_end;
+
+        // 清洗标题
+        let title = clean_title(&title_raw);
+        // 过滤无效帖：标题为空/过短/纯标点、求职帖、删除帖
+        let title_trimmed = title.trim();
+        if title_trimmed.is_empty() || title_trimmed.chars().count() < 3 {
+            continue;
+        }
+        // 求职帖（个人求职，非招聘）
+        if title_trimmed.contains("求职") {
+            continue;
+        }
+        // 删除帖标记
+        if title_trimmed == "-" || title_trimmed == "deleted" {
+            continue;
+        }
+        let (location, mode) = extract_city(&title);
+        let company = extract_company(&title_raw);
+        // 标签：从 right span 提取，先剥掉 HTML 标签再按逗号分隔
+        let right_text = strip_tags(&right);
+        let tags: Vec<String> = right_text
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty() && s.len() < 20 && !s.contains('<'))
+            .collect();
+
+        posts.push(RustccPost {
+            title,
+            company,
+            location,
+            mode: mode.to_string(),
+            tags,
+            source_url: format!("https://rustcc.cn{article_path}"),
+        });
+    }
+
+    if posts.is_empty() {
+        eprintln!("Rust 中文社区招聘栏目为空，保留原有数据");
+        return;
+    }
+
+    // 逐条抓取文章正文
+    let mut items: Vec<Recruitment> = Vec::new();
+    for p in posts {
+        let content = match fetch(&p.source_url) {
+            Ok(b) => extract_article_body(&String::from_utf8_lossy(&b)),
+            Err(e) => {
+                eprintln!("拉取文章正文失败 {}: {e}", p.source_url);
+                String::new()
+            }
+        };
+        // 过滤删除帖/空正文：content 为空或仅含 deleted
+        let text_content = strip_tags(&content).trim().to_lowercase();
+        if text_content.is_empty() || text_content == "deleted" || text_content.len() < 10 {
+            continue;
+        }
+        items.push(Recruitment {
+            id: 0,
+            title: p.title.clone(),
+            company: p.company,
+            location: p.location,
+            mode: p.mode,
+            salary: "面议".to_string(),
+            tags: p.tags,
+            summary: p.title.chars().take(200).collect(),
+            source_url: p.source_url,
+            content: if content.is_empty() {
+                format!("<p>{}</p>", esc(&p.title))
+            } else {
+                content
+            },
+            posted: String::new(),
+        });
+    }
+
+    for (i, r) in items.iter_mut().enumerate() {
+        r.id = i as i32 + 1;
+    }
+    write(dir, "recruitment_rustcc.json", &items);
+}
+
+// ---------- 招聘：智联招聘真实 Rust 岗位 ----------
+
+const ZHAOPIN_KEYWORDS: &[&str] = &["Rust", "Rust开发", "Rust工程师"];
+
+#[derive(Deserialize)]
+struct ZpPosition {
+    name: String,
+    #[serde(rename = "companyName")]
+    company_name: Option<String>,
+    #[serde(rename = "workCity")]
+    work_city: Option<String>,
+    #[serde(rename = "salary60")]
+    salary60: Option<String>,
+    #[serde(rename = "workingExp")]
+    working_exp: Option<String>,
+    #[serde(rename = "education")]
+    education: Option<String>,
+    #[serde(rename = "industryName")]
+    industry_name: Option<String>,
+    #[serde(rename = "jobDescription")]
+    job_description: Option<String>,
+    #[serde(rename = "positionURL")]
+    position_url: Option<String>,
+    #[serde(rename = "publishTime")]
+    publish_time: Option<String>,
+    #[serde(rename = "workMode")]
+    work_mode: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ZpState {
+    #[serde(rename = "positionList")]
+    position_list: Vec<ZpPosition>,
+}
+
+fn collect_zhaopin(dir: &PathBuf) {
+    let mut items: Vec<Recruitment> = Vec::new();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+
+    for kw in ZHAOPIN_KEYWORDS {
+        let url = format!(
+            "https://www.zhaopin.com/jobs/?jl=530&kw={}&kt=3",
+            urlencoding(kw)
+        );
+        let bytes = match fetch(&url) {
+            Ok(b) => b,
+            Err(e) => {
+                eprintln!("拉取智联招聘失败 {kw}: {e}，保留原有数据");
+                continue;
+            }
+        };
+        let html = String::from_utf8_lossy(&bytes).to_string();
+        // 提取 __INITIAL_STATE__={...}</script> 中的 JSON
+        let start = match html.find("__INITIAL_STATE__=") {
+            Some(i) => i + "__INITIAL_STATE__=".len(),
+            None => {
+                eprintln!("智联招聘页面无 __INITIAL_STATE__，跳过 {kw}");
+                continue;
+            }
+        };
+        let end = match html[start..].find("</script>") {
+            Some(j) => start + j,
+            None => continue,
+        };
+        let json_text = &html[start..end];
+        // 去掉可能的前导/尾随非 JSON 字符：JSON 以 { 开始
+        let json_start = match json_text.find('{') {
+            Some(i) => i,
+            None => continue,
+        };
+        let state: ZpState = match serde_json::from_str(&json_text[json_start..]) {
+            Ok(s) => s,
+            Err(e) => {
+                eprintln!("解析智联招聘失败 {kw}: {e}，保留原有数据");
+                continue;
+            }
+        };
+
+        for p in state.position_list {
+            let desc = p
+                .job_description
+                .clone()
+                .unwrap_or_default()
+                .replace("<br>", "\n")
+                .replace("<br/>", "\n")
+                .replace("&nbsp;", " ");
+            let text = format!("{} {}", p.name, desc);
+            // 职位名或 JD 须含 rust
+            if !text.to_lowercase().contains("rust") {
+                continue;
+            }
+            let key = format!("{}|{}", p.name, p.company_name.clone().unwrap_or_default());
+            if !seen.insert(key) {
+                continue;
+            }
+            items.push(Recruitment {
+                id: 0,
+                title: p.name.clone(),
+                company: p.company_name.clone().unwrap_or_default(),
+                location: p.work_city.clone().unwrap_or_default(),
+                mode: if p.work_mode.as_deref() == Some("远程") {
+                    "remote".to_string()
+                } else {
+                    "onsite".to_string()
+                },
+                salary: p.salary60.clone().unwrap_or_else(|| "面议".to_string()),
+                tags: [
+                    p.working_exp.clone(),
+                    p.education.clone(),
+                    p.industry_name.clone(),
+                ]
+                .into_iter()
+                .flatten()
+                .collect(),
+                summary: desc.chars().take(200).collect(),
+                source_url: p
+                    .position_url
+                    .clone()
+                    .unwrap_or_else(|| url.clone()),
+                content: format!("<p>{}</p>", esc(&desc)),
+                posted: p
+                    .publish_time
+                    .clone()
+                    .unwrap_or_default()
+                    .chars()
+                    .take(10)
+                    .collect(),
+            });
+        }
+    }
+
+    if items.is_empty() {
+        eprintln!("智联招聘无 Rust 岗位，保留原有数据");
+        return;
+    }
+    for (i, r) in items.iter_mut().enumerate() {
+        r.id = i as i32 + 1;
+    }
+    write(dir, "recruitment_zhaopin.json", &items);
+}
+
 // ---------- 工具 ----------
+
+fn urlencoding(s: &str) -> String {
+    let mut out = String::new();
+    for b in s.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(b as char)
+            }
+            _ => out.push_str(&format!("%{b:02X}")),
+        }
+    }
+    out
+}
 
 fn fetch(url: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
     let agent = ureq::AgentBuilder::new()

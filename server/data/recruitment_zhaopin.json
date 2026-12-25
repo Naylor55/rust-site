@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "title": "智能技术与系统研究中心工程师",
+    "company": "中国印刷科学技术研究院有限公司",
+    "location": "北京",
+    "mode": "onsite",
+    "salary": "1-2万",
+    "tags": [
+      "5-10年",
+      "本科",
+      "家具/家居/办公制造"
+    ],
+    "summary": "工作职责：1.使用Rust语言设计、开发并维护高性能、高可靠性的后端系统或服务端应用。2.参与数据中台、自动化排产等核心业务的落地实现，持续优化",
+    "source_url": "https://www.zhaopin.com/jobdetail/CC821795700J40936716503.htm",
+    "content": "<p>工作职责：1.使用Rust语言设计、开发并维护高性能、高可靠性的后端系统或服务端应用。2.参与数据中台、自动化排产等核心业务的落地实现，持续优化</p>",
+    "posted": "2026-12-17"
+  },
+  {
+    "id": 2,
+    "title": "Rust开发工程师",
+    "company": "上海微创软件股份有限公司",
+    "location": "北京",
+    "mode": "onsite",
+    "salary": "1.5-1.9万",
+    "tags": [
+      "5-10年",
+      "本科",
+      "软件/IT服务"
+    ],
+    "summary": "996，有加班（满两小时可以申请调休）有.net+java的人选和react+rust前端的人选",
+    "source_url": "https://www.zhaopin.com/jobdetail/CC000638920J40889851614.htm",
+    "content": "<p>996，有加班（满两小时可以申请调休）有.net+java的人选和react+rust前端的人选</p>",
+    "posted": "2026-10-13"
+  }
+]
